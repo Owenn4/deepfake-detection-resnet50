@@ -1,0 +1,171 @@
+"""
+app.py
+Interactive Web Demo for AI-Powered Deepfake Detection (ResNet50 Baseline).
+Fulfills Objective (4) of the project proposal:
+"Provide a simple web demo where users can upload a photo or video and see the predicted label and confidence."
+"""
+
+from pathlib import Path
+import sys
+import gradio as gr
+import numpy as np
+from PIL import Image
+import torch
+
+PROJECT_ROOT = Path(__file__).resolve().parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.eval import VideoInferenceEngine
+from src.model import build_model
+
+# Locate best weights
+WEIGHTS_CANDIDATES = [
+    Path("weights/deepfake_resnet50_best.pt"),
+    Path("weights/deepfake_resnet50_final.pt"),
+    Path("deepfake_resnet50_best.pt"),
+    Path("deepfake_resnet50_final.pt"),
+]
+
+weights_path = None
+for p in WEIGHTS_CANDIDATES:
+    if p.exists():
+        weights_path = p
+        break
+
+if weights_path is None:
+    raise FileNotFoundError("Could not find trained model weights (.pt).")
+
+print(f"Loading DeepfakeResNet50 model from: {weights_path}...")
+model = build_model(pretrained=False, checkpoint_path=str(weights_path), device="cpu")
+engine = VideoInferenceEngine(model=model, device="cpu", num_frames=20)
+print("Web Demo Engine Ready!")
+
+
+def analyze_image(img):
+    if img is None:
+        return "No image provided.", None, None
+
+    result = engine.predict_image(img, crop_face=True)
+    label = result["label"]
+    conf = result["confidence_pct"]
+    fake_prob = result["fake_probability"]
+
+    # Styled verdict markdown
+    color = "#e53e3e" if label == "FAKE" else "#38a169"
+    badge = f"""
+    <div style="background-color: {color}; color: white; padding: 18px 24px; border-radius: 12px; text-align: center; font-size: 24px; font-weight: bold; margin-bottom: 12px;">
+        {label} — {conf:.1f}% Confidence
+    </div>
+    """
+
+    summary_text = (
+        f"**Forensic Classification:** `{label}`\n\n"
+        f"* **Winning Confidence:** `{conf:.2f}%`\n"
+        f"* **Raw Fake Probability:** `{fake_prob:.4f}`\n"
+        f"* **Architecture:** ResNet50 Transfer Learning\n"
+    )
+
+    return badge, summary_text, result["cropped_image"]
+
+
+def analyze_video(video_path, progress=gr.Progress()):
+    if video_path is None:
+        return "No video provided.", None, []
+
+    progress(0.1, desc="Sampling 20 frames across video duration...")
+    result = engine.predict_video(video_path)
+    progress(0.9, desc="Aggregating majority votes...")
+
+    verdict = result["verdict"]
+    conf = result["confidence_pct"]
+    votes = result["votes"]
+
+    color = "#e53e3e" if verdict == "FAKE" else "#38a169"
+    badge = f"""
+    <div style="background-color: {color}; color: white; padding: 18px 24px; border-radius: 12px; text-align: center; font-size: 24px; font-weight: bold; margin-bottom: 12px;">
+        {verdict} — {conf:.1f}% Confidence
+    </div>
+    """
+
+    breakdown = (
+        f"**Video Decision (Majority Voting):** `{verdict}`\n\n"
+        f"* **Video Confidence:** `{conf:.2f}%` *(Average of winning-class frames)*\n"
+        f"* **Voting Ratio:** `{votes['fake_votes']}/{votes['total_frames']} FAKE` vs `{votes['real_votes']}/{votes['total_frames']} REAL`\n"
+        f"* **Sampled Frames:** `{votes['total_frames']} evenly spaced facial frames`\n"
+    )
+
+    # Format gallery of frames with individual labels
+    gallery_items = []
+    for f_res, face_img in zip(result["frame_details"], result["cropped_faces"]):
+        f_label = f_res["label"]
+        f_conf = f_res["confidence"] * 100.0
+        caption = f"Frame {f_res['frame_index'] + 1}: {f_label} ({f_conf:.1f}%)"
+        gallery_items.append((face_img, caption))
+
+    return badge, breakdown, gallery_items
+
+
+# Build Custom Gradio Interface
+theme = gr.themes.Soft(primary_hue="blue", secondary_hue="gray")
+
+with gr.Blocks(title="AI Deepfake Forensics Detector", theme=theme) as demo:
+    gr.Markdown("""
+    # 🧠 AI-Powered Deepfake Forensics
+    ### Image & Video Authenticity Verification (ResNet50 Baseline)
+    
+    *Based on: **"Image Forensics Real vs Fake Image (DeepFake) Classification based on Convolutional Neural Network"***
+    """)
+
+    with gr.Tabs():
+        # --- TAB 1: Image Forensics ---
+        with gr.TabItem("🖼️ Single Image Forensics"):
+            gr.Markdown("Upload a single face photo (profile picture, portrait) to detect GAN, diffusion, or manipulation artifacts.")
+            with gr.Row():
+                with gr.Column(scale=1):
+                    img_input = gr.Image(type="pil", label="Upload Image (Face Photo)")
+                    btn_img = gr.Button("Analyze Image", variant="primary")
+                with gr.Column(scale=1):
+                    img_badge = gr.HTML(label="Verdict")
+                    img_details = gr.Markdown(label="Details")
+                    img_face = gr.Image(label="Extracted Facial Crop (MTCNN)", type="pil")
+
+            btn_img.click(
+                fn=analyze_image,
+                inputs=[img_input],
+                outputs=[img_badge, img_details, img_face],
+            )
+
+        # --- TAB 2: Video Forensics ---
+        with gr.TabItem("🎥 Video Forensics (20-Frame Majority Vote)"):
+            gr.Markdown("Upload a short video (5–15 sec MP4 / Reels / TikTok). The engine extracts **20 facial frames evenly across the duration**, classifies each frame, and aggregates via **majority voting**.")
+            with gr.Row():
+                with gr.Column(scale=1):
+                    vid_input = gr.Video(label="Upload Video (MP4, MOV, AVI)")
+                    btn_vid = gr.Button("Analyze Video", variant="primary")
+                with gr.Column(scale=1):
+                    vid_badge = gr.HTML(label="Verdict")
+                    vid_details = gr.Markdown(label="Voting Details")
+
+            gr.Markdown("### 📸 Sampled Facial Frames & Individual Per-Frame Votes")
+            vid_gallery = gr.Gallery(
+                label="Extracted Frames (20 frames)",
+                columns=5,
+                rows=4,
+                object_fit="contain",
+                height="auto",
+            )
+
+            btn_vid.click(
+                fn=analyze_video,
+                inputs=[vid_input],
+                outputs=[vid_badge, vid_details, vid_gallery],
+            )
+
+    gr.Markdown("""
+    ---
+    *Model: ImageNet-Pretrained ResNet50 fine-tuned on Kaggle Real & Fake Forensics Dataset (100k images, 99.98% held-out test accuracy).*
+    """)
+
+if __name__ == "__main__":
+    demo.launch(server_name="127.0.0.1", server_port=7860, share=False)
