@@ -162,7 +162,7 @@ class VideoFrameSampler:
         self,
         num_frames: int = 20,
         image_size: int = 224,
-        margin: int = 20,
+        margin: int = 60,
         device: Union[str, torch.device] = "cpu",
     ):
         self.num_frames = num_frames

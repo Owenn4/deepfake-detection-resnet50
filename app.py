@@ -42,11 +42,12 @@ engine = VideoInferenceEngine(model=model, device="cpu", num_frames=20)
 print("Web Demo Engine Ready!")
 
 
-def analyze_image(img):
+def analyze_image(img, crop_mode="Full Portrait (Recommended for Headshots)"):
     if img is None:
         return "No image provided.", None, None
 
-    result = engine.predict_image(img, crop_face=True)
+    use_crop = (crop_mode != "Full Portrait (Recommended for Headshots)")
+    result = engine.predict_image(img, crop_face=use_crop)
     label = result["label"]
     conf = result["confidence_pct"]
     fake_prob = result["fake_probability"]
@@ -62,7 +63,8 @@ def analyze_image(img):
     summary_text = (
         f"**Forensic Classification:** `{label}`\n\n"
         f"* **Winning Confidence:** `{conf:.2f}%`\n"
-        f"* **Raw Fake Probability:** `{fake_prob:.4f}`\n"
+        f"* **Raw Fake Probability:** `{fake_prob:.4f}` *(Values > 0.50 indicate manipulation)*\n"
+        f"* **Cropping Mode Used:** `{crop_mode}`\n"
         f"* **Architecture:** ResNet50 Transfer Learning\n"
     )
 
@@ -124,15 +126,21 @@ with gr.Blocks(title="AI Deepfake Forensics Detector", theme=theme) as demo:
             with gr.Row():
                 with gr.Column(scale=1):
                     img_input = gr.Image(type="pil", label="Upload Image (Face Photo)")
+                    crop_mode = gr.Radio(
+                        choices=["Full Portrait (Recommended for Headshots)", "Tight Face Crop (Best if photo has wide background)"],
+                        value="Full Portrait (Recommended for Headshots)",
+                        label="Forensic Inspection Scope",
+                        info="StyleGAN/Diffusion artifacts live in the hair, ears, and background boundary. Use Full Portrait for headshots."
+                    )
                     btn_img = gr.Button("Analyze Image", variant="primary")
                 with gr.Column(scale=1):
                     img_badge = gr.HTML(label="Verdict")
                     img_details = gr.Markdown(label="Details")
-                    img_face = gr.Image(label="Extracted Facial Crop (MTCNN)", type="pil")
+                    img_face = gr.Image(label="Inspected Image Region", type="pil")
 
             btn_img.click(
                 fn=analyze_image,
-                inputs=[img_input],
+                inputs=[img_input, crop_mode],
                 outputs=[img_badge, img_details, img_face],
             )
 
