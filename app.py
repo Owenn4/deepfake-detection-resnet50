@@ -144,6 +144,15 @@ with gr.Blocks(title="AI Deepfake Forensics Detector", theme=theme) as demo:
                 outputs=[img_badge, img_details, img_face],
             )
 
+            gr.Examples(
+                examples=[
+                    ["sample_images/ai_generated_fake_face.jpg", "Full Portrait (Recommended for Headshots)"],
+                    ["sample_images/authentic_real_photo.jpg", "Full Portrait (Recommended for Headshots)"],
+                ],
+                inputs=[img_input, crop_mode],
+                label="💡 Try Sample Images"
+            )
+
         # --- TAB 2: Video Forensics ---
         with gr.TabItem("🎥 Video Forensics (20-Frame Majority Vote)"):
             gr.Markdown("Upload a short video (5–15 sec MP4 / Reels / TikTok). The engine extracts **20 facial frames evenly across the duration**, classifies each frame, and aggregates via **majority voting**.")
@@ -154,6 +163,16 @@ with gr.Blocks(title="AI Deepfake Forensics Detector", theme=theme) as demo:
                 with gr.Column(scale=1):
                     vid_badge = gr.HTML(label="Verdict")
                     vid_details = gr.Markdown(label="Voting Details")
+
+            gr.Examples(
+                examples=[
+                    ["sample_videos/synthetic_face_deepfake.mp4"],
+                    ["sample_videos/ai_deepfake_motion_clip.mp4"],
+                    ["sample_videos/celebdf_real_sample.mp4"],
+                ],
+                inputs=[vid_input],
+                label="💡 Try Sample Videos"
+            )
 
             gr.Markdown("### 📸 Sampled Facial Frames & Individual Per-Frame Votes")
             vid_gallery = gr.Gallery(
