@@ -71,12 +71,19 @@ def analyze_image(img, crop_mode="Full Portrait (Recommended for Headshots)"):
     return badge, summary_text, result["cropped_image"]
 
 
-def analyze_video(video_path, progress=gr.Progress()):
+def analyze_video(video_path, focus_mode="Full Video (Auto - Largest Face)", progress=gr.Progress()):
     if video_path is None:
         return "No video provided.", None, []
 
-    progress(0.1, desc="Sampling 20 frames across video duration...")
-    result = engine.predict_video(video_path)
+    if "Top Split" in focus_mode:
+        focus_region = "top"
+    elif "Bottom Split" in focus_mode:
+        focus_region = "bottom"
+    else:
+        focus_region = "all"
+
+    progress(0.1, desc=f"Sampling 20 frames across video (focus={focus_region})...")
+    result = engine.predict_video(video_path, focus_region=focus_region)
     progress(0.9, desc="Aggregating majority votes...")
 
     verdict = result["verdict"]
@@ -92,6 +99,7 @@ def analyze_video(video_path, progress=gr.Progress()):
 
     breakdown = (
         f"**Video Decision (Majority Voting):** `{verdict}`\n\n"
+        f"* **Focus Region:** `{focus_mode}`\n"
         f"* **Video Confidence:** `{conf:.2f}%` *(Average of winning-class frames)*\n"
         f"* **Voting Ratio:** `{votes['fake_votes']}/{votes['total_frames']} FAKE` vs `{votes['real_votes']}/{votes['total_frames']} REAL`\n"
         f"* **Sampled Frames:** `{votes['total_frames']} evenly spaced facial frames`\n"
@@ -159,6 +167,16 @@ with gr.Blocks(title="AI Deepfake Forensics Detector", theme=theme) as demo:
             with gr.Row():
                 with gr.Column(scale=1):
                     vid_input = gr.Video(label="Upload Video (MP4, MOV, AVI)")
+                    vid_focus = gr.Radio(
+                        choices=[
+                            "Full Video (Auto - Largest Face)",
+                            "Top Split (Focus on Upper Face / Comparison Top)",
+                            "Bottom Split (Focus on Lower Face / Comparison Bottom)",
+                        ],
+                        value="Full Video (Auto - Largest Face)",
+                        label="Video Region Focus (Split-Screen / Comparison)",
+                        info="Select 'Top Split' if analyzing comparison videos/duets where the fake subject is at the top."
+                    )
                     btn_vid = gr.Button("Analyze Video", variant="primary")
                 with gr.Column(scale=1):
                     vid_badge = gr.HTML(label="Verdict")
@@ -166,11 +184,11 @@ with gr.Blocks(title="AI Deepfake Forensics Detector", theme=theme) as demo:
 
             gr.Examples(
                 examples=[
-                    ["sample_videos/synthetic_face_deepfake.mp4"],
-                    ["sample_videos/ai_deepfake_motion_clip.mp4"],
-                    ["sample_videos/celebdf_real_sample.mp4"],
+                    ["sample_videos/synthetic_face_deepfake.mp4", "Full Video (Auto - Largest Face)"],
+                    ["sample_videos/ai_deepfake_motion_clip.mp4", "Full Video (Auto - Largest Face)"],
+                    ["sample_videos/celebdf_real_sample.mp4", "Full Video (Auto - Largest Face)"],
                 ],
-                inputs=[vid_input],
+                inputs=[vid_input, vid_focus],
                 label="💡 Try Sample Videos"
             )
 
@@ -185,7 +203,7 @@ with gr.Blocks(title="AI Deepfake Forensics Detector", theme=theme) as demo:
 
             btn_vid.click(
                 fn=analyze_video,
-                inputs=[vid_input],
+                inputs=[vid_input, vid_focus],
                 outputs=[vid_badge, vid_details, vid_gallery],
             )
 

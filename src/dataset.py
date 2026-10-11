@@ -238,12 +238,26 @@ class VideoFrameSampler:
 
         return extracted_frames[: self.num_frames]
 
-    def crop_face(self, frame_rgb: np.ndarray) -> Image.Image:
+    def crop_face(
+        self, frame_rgb: np.ndarray, focus_region: str = "all"
+    ) -> Image.Image:
         """
         Detects and crops facial region.
+        focus_region options:
+            - 'all': full frame (default)
+            - 'top': upper half of frame (useful for vertical split-screen comparisons / duets)
+            - 'bottom': lower half of frame (useful for vertical split-screen comparisons / duets)
         Falls back to center square crop if face detection returns None.
         """
-        pil_img = Image.fromarray(frame_rgb)
+        h_orig, w_orig = frame_rgb.shape[:2]
+        if focus_region == "top":
+            sub_frame = frame_rgb[: h_orig // 2, :]
+        elif focus_region == "bottom":
+            sub_frame = frame_rgb[h_orig // 2 :, :]
+        else:
+            sub_frame = frame_rgb
+
+        pil_img = Image.fromarray(sub_frame)
 
         if self.mtcnn is not None:
             try:
@@ -271,10 +285,14 @@ class VideoFrameSampler:
         return pil_img.crop((left, top, left + min_dim, top + min_dim))
 
     def process_video(
-        self, video_path: Union[str, Path]
+        self, video_path: Union[str, Path], focus_region: str = "all"
     ) -> Tuple[torch.Tensor, List[Image.Image]]:
         """
         Extracts 20 frames, crops faces, and returns preprocessed tensor batch.
+
+        Args:
+            video_path: Path to video file.
+            focus_region: 'all' (default), 'top' (upper split), or 'bottom' (lower split).
 
         Returns:
             Tuple[torch.Tensor, List[Image.Image]]:
@@ -282,7 +300,9 @@ class VideoFrameSampler:
                 - List of 20 cropped PIL face images for visual verification/plotting.
         """
         raw_frames = self.sample_raw_frames(video_path)
-        cropped_faces = [self.crop_face(frame) for frame in raw_frames]
+        cropped_faces = [
+            self.crop_face(frame, focus_region=focus_region) for frame in raw_frames
+        ]
         tensors = [self.transform(face) for face in cropped_faces]
         batch_tensor = torch.stack(tensors, dim=0)  # Shape (20, 3, 224, 224)
         return batch_tensor, cropped_faces

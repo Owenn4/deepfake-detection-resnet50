@@ -50,6 +50,13 @@ def main():
         default="cuda" if torch.cuda.is_available() else "cpu",
         help="Inference device: 'cpu' or 'cuda' (default: auto)",
     )
+    parser.add_argument(
+        "--focus",
+        type=str,
+        choices=["all", "top", "bottom"],
+        default="all",
+        help="Video region focus: 'all' (auto/largest face), 'top' (upper split), 'bottom' (lower split)",
+    )
 
     args = parser.parse_args()
 
@@ -95,8 +102,8 @@ def main():
             print(f"[Error] Video not found: {vid_path}")
             sys.exit(1)
 
-        print(f"Analyzing video: {vid_path.name} ({args.num_frames} frames majority vote)...")
-        result = engine.predict_video(vid_path)
+        print(f"Analyzing video: {vid_path.name} ({args.num_frames} frames majority vote, focus={args.focus})...")
+        result = engine.predict_video(vid_path, focus_region=args.focus)
 
         votes = result["votes"]
         print("\n=== VIDEO FORENSIC ANALYSIS RESULT ===")

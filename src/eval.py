@@ -108,6 +108,7 @@ class VideoInferenceEngine:
     def predict_video(
         self,
         video_path: Union[str, Path],
+        focus_region: str = "all",
     ) -> Dict[str, Any]:
         """
         Processes a short video (5-15 sec MP4):
@@ -117,10 +118,16 @@ class VideoInferenceEngine:
         4. Aggregates frame predictions via majority voting.
         5. Computes video-level confidence as the average of the winning-class frame confidences.
 
+        Args:
+            video_path: Path to video file.
+            focus_region: 'all' (default), 'top' (upper split), or 'bottom' (lower split).
+
         Returns:
             Structured dictionary with final verdict, confidence, vote counts, and per-frame details.
         """
-        batch_tensor, cropped_faces = self.sampler.process_video(video_path)
+        batch_tensor, cropped_faces = self.sampler.process_video(
+            video_path, focus_region=focus_region
+        )
         batch_tensor = batch_tensor.to(self.device)
 
         probs = self.model.predict_proba(batch_tensor).squeeze(-1).cpu().numpy()
