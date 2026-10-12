@@ -19,8 +19,10 @@ if str(PROJECT_ROOT) not in sys.path:
 from src.eval import VideoInferenceEngine
 from src.model import build_model
 
-# Locate best weights
+# Locate best weights (prioritizes Stage-2 multi-domain weights if present)
 WEIGHTS_CANDIDATES = [
+    Path("weights/deepfake_resnet50_multidomain_best.pt"),
+    Path("deepfake_resnet50_multidomain_best.pt"),
     Path("weights/deepfake_resnet50_best.pt"),
     Path("weights/deepfake_resnet50_final.pt"),
     Path("deepfake_resnet50_best.pt"),

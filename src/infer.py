@@ -60,11 +60,20 @@ def main():
 
     args = parser.parse_args()
 
-    # Verify weights exist
-    weights_path = Path(args.weights)
+    # Verify weights exist (auto-prefer Stage-2 multidomain weights if available)
+    if (
+        args.weights == "weights/deepfake_resnet50_best.pt"
+        and Path("weights/deepfake_resnet50_multidomain_best.pt").exists()
+    ):
+        weights_path = Path("weights/deepfake_resnet50_multidomain_best.pt")
+    else:
+        weights_path = Path(args.weights)
+
     if not weights_path.exists():
         # Fallback check in root directory
-        if Path("deepfake_resnet50_best.pt").exists():
+        if Path("deepfake_resnet50_multidomain_best.pt").exists():
+            weights_path = Path("deepfake_resnet50_multidomain_best.pt")
+        elif Path("deepfake_resnet50_best.pt").exists():
             weights_path = Path("deepfake_resnet50_best.pt")
         elif Path("deepfake_resnet50_final.pt").exists():
             weights_path = Path("deepfake_resnet50_final.pt")
@@ -72,7 +81,7 @@ def main():
             print(f"[Error] Weights file not found: {args.weights}")
             sys.exit(1)
 
-    print(f"Loading ResNet50 model on {args.device}...")
+    print(f"Loading ResNet50 model ({weights_path.name}) on {args.device}...")
     model = build_model(
         pretrained=False, checkpoint_path=str(weights_path), device=args.device
     )
