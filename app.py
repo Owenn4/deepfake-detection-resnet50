@@ -186,6 +186,7 @@ with gr.Blocks(title="AI Deepfake Forensics Detector", theme=theme) as demo:
 
             gr.Examples(
                 examples=[
+                    ["sample_videos/celebdf_deepfake_sample.mp4", "Full Video (Auto - Largest Face)"],
                     ["sample_videos/synthetic_face_deepfake.mp4", "Full Video (Auto - Largest Face)"],
                     ["sample_videos/ai_deepfake_motion_clip.mp4", "Full Video (Auto - Largest Face)"],
                     ["sample_videos/celebdf_real_sample.mp4", "Full Video (Auto - Largest Face)"],
@@ -211,7 +212,7 @@ with gr.Blocks(title="AI Deepfake Forensics Detector", theme=theme) as demo:
 
     gr.Markdown("""
     ---
-    *Model: ImageNet-Pretrained ResNet50 fine-tuned on Kaggle Real & Fake Forensics Dataset (100k images, 99.98% held-out test accuracy).*
+    *Model: Multi-Domain Fine-Tuned ResNet50 (StyleGAN + Celeb-DF v2 Face Swap + Lip-Sync + SDXL Diffusion).*
     """)
 
 if __name__ == "__main__":
