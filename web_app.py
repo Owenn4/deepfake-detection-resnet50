@@ -64,19 +64,21 @@ try:
     from facenet_pytorch import MTCNN
     _mtcnn = MTCNN(keep_all=False, device=DEVICE, post_process=False)
     def crop_face(pil_img: Image.Image):
+        w, h = pil_img.size
         boxes, _ = _mtcnn.detect(pil_img)
         if boxes is not None and len(boxes):
             x1, y1, x2, y2 = [int(v) for v in boxes[0]]
+            x1, y1 = max(0, x1), max(0, y1)
+            x2, y2 = min(w, x2), min(h, y2)
             pad = int(0.15 * max(x2-x1, y2-y1))
-            w, h = pil_img.size
-            x1, y1 = max(0, x1-pad), max(0, y1-pad)
-            x2, y2 = min(w, x2+pad), min(h, y2+pad)
-            return pil_img.crop((x1, y1, x2, y2)), True
-        return pil_img, False
+            cx1, cy1 = max(0, x1-pad), max(0, y1-pad)
+            cx2, cy2 = min(w, x2+pad), min(h, y2+pad)
+            return pil_img.crop((cx1, cy1, cx2, cy2)), True, [x1, y1, x2, y2], [w, h]
+        return pil_img, False, None, [w, h]
     print("[web_app] MTCNN face detector loaded", flush=True)
 except Exception:
     def crop_face(pil_img: Image.Image):
-        return pil_img, False
+        return pil_img, False, None, [pil_img.size[0], pil_img.size[1]]
     print("[web_app] MTCNN unavailable — using full image", flush=True)
 
 THRESHOLD = 0.50   # 0.5 decision threshold for StyleGAN binary classification
@@ -109,7 +111,7 @@ async def predict_image(file: UploadFile = File(...)):
         raise HTTPException(400, f"Cannot open image: {e}")
 
     try:
-        face, detected = crop_face(pil)
+        face, detected, bbox, img_size = crop_face(pil)
         score = infer_image(face)
     except Exception as e:
         traceback.print_exc()
@@ -126,6 +128,8 @@ async def predict_image(file: UploadFile = File(...)):
         "real_prob":       round(1.0 - score, 4),
         "threshold":       THRESHOLD,
         "face_detected":   detected,
+        "bbox":            bbox,
+        "img_size":        img_size,
         "target_domain":   "StyleGAN vs FFHQ",
         "input_tensor":    "1x3x224x224",
         "checkpoint":      WEIGHT.name,

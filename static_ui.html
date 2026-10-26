@@ -95,28 +95,20 @@ body{
 .wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 clamp(16px,3.2vw,40px)}
 ::selection{background:rgba(46,127,255,.22)}
 
-/* Top bar */
+/* Top bar — clean docked header so it never covers cards */
 .topbar{
-  position:sticky;top:12px;z-index:50;
-  width:calc(100% - 32px);max-width:1280px;margin:12px auto 0;
-  background:transparent;
-  border:1px solid transparent;
-  border-radius:18px;
-  transition:background .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease),max-width .35s var(--ease),backdrop-filter .35s var(--ease);
-}
-.topbar.scrolled{
-  max-width:1100px;
-  background:rgba(255,255,255,.78);
+  position:sticky;top:0;z-index:50;
+  width:100%;margin:0 auto;
+  background:rgba(255,255,255,.88);
   backdrop-filter:blur(18px) saturate(140%);
   -webkit-backdrop-filter:blur(18px) saturate(140%);
-  border-color:var(--line);
-  box-shadow:0 20px 60px -28px rgba(46,90,180,.35),inset 0 1px 0 rgba(255,255,255,.8);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 8px 30px -18px rgba(46,90,180,.15);
+  transition:all .3s var(--ease);
 }
-.topbar-in{display:flex;align-items:center;gap:16px;height:66px;transition:height .35s var(--ease)}
-.topbar.scrolled .topbar-in{height:54px}
-.topbar .wrap{max-width:none;margin:0;padding:0 8px 0 18px;width:100%}
+.topbar-in{display:flex;align-items:center;gap:16px;height:56px;}
 .brand{display:flex;align-items:center;gap:11px;min-width:0}
-.brand-name{font-weight:700;letter-spacing:0;font-size:13px;text-transform:none;white-space:nowrap}
+.brand-name{font-weight:700;letter-spacing:0;font-size:13.5px;text-transform:none;white-space:nowrap;color:var(--text)}
 .nav-links{display:flex;align-items:center;gap:2px;margin-left:22px}
 .nav-links a{
   color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;
@@ -127,7 +119,7 @@ body{
 .nav-cta{
   display:inline-flex;align-items:center;gap:8px;text-decoration:none;
   font-size:13px;font-weight:600;color:#fff;
-  padding:9px 15px;border-radius:11px;white-space:nowrap;
+  padding:8px 15px;border-radius:10px;white-space:nowrap;
   background:linear-gradient(180deg,#1A2742,#0E1729);
   box-shadow:0 12px 28px -14px rgba(14,23,41,.6);
   transition:filter .2s var(--ease),transform .2s var(--ease);
@@ -136,24 +128,20 @@ body{
 .spacer{flex:1 1 auto}
 
 /* Hero */
-.hero{padding:clamp(44px,7vw,86px) 0 clamp(26px,3vw,38px);text-align:center}
+.hero{padding:clamp(34px,5vw,64px) 0 clamp(20px,2.5vw,32px);text-align:center}
 h1{
-  margin:0 auto 18px;font-weight:500;line-height:1.02;letter-spacing:-.038em;
-  font-size:clamp(38px,6.8vw,80px);
+  margin:0 auto 16px;font-weight:500;line-height:1.02;letter-spacing:-.038em;
+  font-size:clamp(36px,6vw,72px);
   max-width:16ch;
 }
 h1 .thin{color:var(--dim);font-weight:400}
-h1 em{
-  font-style:normal;
-  color:#1F5FEC;
-  background:none;
-}
+h1 em{font-style:normal;color:#1F5FEC;}
 .hero p{
-  margin:0 auto 28px;max-width:58ch;color:var(--muted);font-size:clamp(15px,1.5vw,17.5px);line-height:1.6;
+  margin:0 auto 24px;max-width:58ch;color:var(--muted);font-size:clamp(14.5px,1.4vw,17px);line-height:1.6;
 }
 .facts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .fact{
-  display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:99px;
+  display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:99px;
   border:1px solid var(--line);background:rgba(255,255,255,.8);
   font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.02em;
 }
@@ -166,6 +154,7 @@ h1 em{
   background:rgba(255,255,255,.85);
   box-shadow:var(--shadow);
   overflow:hidden;
+  scroll-margin-top:80px;
 }
 .col{min-width:0;padding:clamp(18px,2.4vw,30px);display:flex;flex-direction:column}
 .divider{position:relative;background:var(--line);cursor:col-resize;}
@@ -180,61 +169,75 @@ h1 em{
 .drop{
   position:relative;border:1.5px dashed var(--line-2);border-radius:16px;
   background:radial-gradient(120% 100% at 50% 0%,#FFFFFF,#F0F4FC);
-  padding:clamp(30px,4.5vw,48px) 20px;text-align:center;cursor:pointer;
+  padding:clamp(26px,3.8vw,42px) 20px;text-align:center;cursor:pointer;
   transition:all .25s var(--ease);overflow:hidden;
 }
 .drop:hover{border-color:rgba(46,127,255,.5);background:radial-gradient(120% 100% at 50% 0%,#FFFFFF,#EAF1FE)}
 .drop.over{border-color:var(--violet);background:radial-gradient(120% 100% at 50% 0%,rgba(46,127,255,.16),rgba(46,127,255,.03));transform:scale(1.005)}
 .drop.over .drop-ico{transform:translateY(-3px) scale(1.06);border-color:var(--violet)}
 .drop-ico{
-  width:52px;height:52px;border-radius:16px;margin:0 auto 16px;display:grid;place-items:center;
+  width:50px;height:50px;border-radius:16px;margin:0 auto 14px;display:grid;place-items:center;
   border:1px solid var(--line);background:#EDF1F9;transition:all .3s var(--ease);
 }
 .drop-ico svg{width:22px;height:22px;color:var(--muted)}
 .drop h3{margin:0 0 6px;font-size:16px;font-weight:600}
 .drop p{margin:0;color:var(--dim);font-size:13px;font-family:var(--sans);letter-spacing:.01em}
-.drop .or{margin:14px 0 0;display:flex;align-items:center;gap:10px;justify-content:center;color:var(--dim);font-size:12.5px;font-family:var(--sans)}
+.drop .or{margin:12px 0 0;display:flex;align-items:center;gap:10px;justify-content:center;color:var(--dim);font-size:12.5px;font-family:var(--sans)}
 .drop .or::before,.drop .or::after{content:'';height:1px;flex:1;max-width:70px;background:var(--line)}
 
-/* Preview */
+/* Preview stage — fully responsive, never cuts off faces */
 .preview{margin-top:16px;display:none}
 .preview.on{display:block}
 .stage{
   position:relative;border-radius:14px;overflow:hidden;
-  background:linear-gradient(180deg,#EAF0FB,#DCE5F6);
+  background:radial-gradient(120% 100% at 50% 0%,#F8FAFF,#E4EDFA);
   border:1px solid var(--line);
-  aspect-ratio:16/10;display:grid;place-items:center;
+  min-height:360px;max-height:540px;
+  display:flex;align-items:center;justify-content:center;
+  padding:12px;
 }
-.stage img{width:100%;height:100%;object-fit:contain;display:block}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
-#heat{mix-blend-mode:multiply;opacity:0;transition:opacity .45s var(--ease);z-index:2}
-#heat.on{opacity:1}
+.stage-wrap{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  max-width:100%;max-height:100%;
+}
+.stage-wrap img{
+  max-width:100%;max-height:480px;width:auto;height:auto;
+  object-fit:contain;display:block;border-radius:8px;
+}
+.stage-wrap canvas{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:8px;
+}
 .scanline{
-  position:absolute;left:0;right:0;top:0;height:2px;z-index:3;pointer-events:none;
+  position:absolute;left:0;right:0;top:0;height:2px;z-index:4;pointer-events:none;
   background:linear-gradient(90deg,transparent,rgba(46,127,255,.7),transparent);
   opacity:0;filter:blur(.5px);
 }
 .stage.busy .scanline{opacity:.85;animation:scan 1.6s linear infinite}
 @keyframes scan{0%{top:0}100%{top:100%}}
 .ribbon{
-  position:absolute;left:10px;top:10px;z-index:4;padding:5px 11px;border-radius:99px;
-  background:rgba(255,255,255,.9);border:1px solid var(--line);backdrop-filter:blur(8px);
+  position:absolute;left:10px;top:10px;z-index:5;padding:5px 11px;border-radius:99px;
+  background:rgba(255,255,255,.92);border:1px solid var(--line);backdrop-filter:blur(8px);
   font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:-.01em;color:var(--text);
 }
-.bbox{
-  position:absolute;z-index:3;display:none;pointer-events:none;
-  left:31%;top:10%;width:38%;height:66%;
-  border:2px solid var(--fake);border-radius:10px;
-  box-shadow:0 0 0 4px rgba(255,76,94,.15),0 0 28px rgba(255,76,94,.35);
+
+/* Accurate bounding box relative to face image */
+.stage-wrap .bbox{
+  position:absolute;z-index:4;display:none;pointer-events:none;
+  border:2.5px solid var(--fake);border-radius:10px;
+  box-shadow:0 0 0 4px rgba(255,76,94,.16),0 0 24px rgba(255,76,94,.35);
+  transition:all .35s var(--ease);
 }
-.bbox.on{display:block}
-.bbox.real{border-color:var(--real);box-shadow:0 0 0 4px rgba(47,217,168,.14),0 0 28px rgba(47,217,168,.3)}
+.stage-wrap .bbox.on{display:block}
+.stage-wrap .bbox.real{
+  border-color:var(--real);
+  box-shadow:0 0 0 4px rgba(47,217,168,.16),0 0 24px rgba(47,217,168,.3);
+}
 .bbox-tag{
-  position:absolute;top:-32px;left:-2px;display:inline-flex;align-items:center;gap:6px;
-  padding:4px 10px;border-radius:8px;background:var(--fake);color:#fff;
+  position:absolute;top:-30px;left:-2px;display:inline-flex;align-items:center;gap:6px;
+  padding:3px 9px;border-radius:7px;background:var(--fake);color:#fff;
   font-size:11.5px;font-weight:700;letter-spacing:.02em;white-space:nowrap;
 }
-.bbox.real .bbox-tag{background:var(--real);color:#04110C}
+.stage-wrap .bbox.real .bbox-tag{background:var(--real);color:#04110C}
 
 /* Metadata */
 .meta{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}
@@ -498,10 +501,13 @@ footer{border-top:1px solid var(--line);margin-top:clamp(30px,5vw,60px);padding:
       <!-- Preview -->
       <div class="preview" id="preview">
         <div class="stage" id="stage">
-          <div class="ribbon" id="ribbon">Specimen</div>
+          <div class="ribbon" id="ribbon">Face Preview</div>
           <div class="scanline"></div>
-          <canvas id="heat"></canvas>
-          <div class="bbox" id="bbox"><span class="bbox-tag" id="bboxTag">FAKE 0%</span></div>
+          <div class="stage-wrap" id="stageWrap">
+            <!-- image inserted here -->
+            <canvas id="heat"></canvas>
+            <div class="bbox" id="bbox"><span class="bbox-tag" id="bboxTag">REAL 100%</span></div>
+          </div>
         </div>
         <dl class="meta" id="meta"></dl>
         <div class="samples" id="samples">
@@ -523,7 +529,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(30px,5vw,60px);padding:
     <div class="divider" id="divider" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize panels"></div>
 
     <!-- Right Column: Result -->
-    <div class="col">
+    <div class="col" id="resultCol">
       <div class="stagebox idle" id="idle">
         <div class="idle-ico">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3.5"></circle></svg>
@@ -663,9 +669,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(30px,5vw,60px);padding:
   }
 })();
 
-/* ============================================================
-   Strings / Config
-   ============================================================ */
+/* Strings / Config */
 const STR = {
   tooBig: 'File is larger than 20 MB.',
   wrongType: 'Please upload an image file (JPG, PNG, WEBP).',
@@ -692,14 +696,13 @@ const STR = {
 };
 const T = () => STR;
 
-/* ============================================================
-   Elements
-   ============================================================ */
+/* Elements */
 const $ = s => document.querySelector(s);
 const ws = $('#ws'), divider = $('#divider');
 const drop = $('#drop'), fileImg = $('#file');
 const pasteBtn = $('#pasteBtn'), badgePaste = $('#badgePaste');
-const preview = $('#preview'), stage = $('#stage'), ribbon = $('#ribbon'), heatCv = $('#heat');
+const preview = $('#preview'), stage = $('#stage'), stageWrap = $('#stageWrap');
+const ribbon = $('#ribbon'), heatCv = $('#heat');
 const metaEl = $('#meta'), samples = $('#samples');
 const runBtn = $('#run'), resetBtn = $('#reset');
 const idleEl = $('#idle'), pipeEl = $('#pipe'), stepsEl = $('#steps'), pipeFill = $('#pipeFill');
@@ -712,9 +715,7 @@ const state = { file:null, specimen:null, media:null };
 let lastResult = null;
 let heatOn = false;
 
-/* ============================================================
-   File Intake & Clipboard Pasting
-   ============================================================ */
+/* File Intake & Clipboard Pasting */
 function refreshRun(){ runBtn.disabled = !(state.file || state.specimen); }
 
 function acceptFile(f){
@@ -792,9 +793,7 @@ async function handleClipboardRead() {
 if(pasteBtn) pasteBtn.addEventListener('click', handleClipboardRead);
 if(badgePaste) badgePaste.addEventListener('click', (e) => { e.stopPropagation(); handleClipboardRead(); });
 
-/* ============================================================
-   Specimens (A = Real FFHQ, B = Fake StyleGAN)
-   ============================================================ */
+/* Specimens */
 $('#smpA').addEventListener('click', () => loadSpecimen('A'));
 $('#smpB').addEventListener('click', () => loadSpecimen('B'));
 
@@ -807,49 +806,49 @@ function grain(x,w,h,amount,rng){
 function cloneCanvas(src){ const c=document.createElement('canvas'); c.width=src.width; c.height=src.height; c.getContext('2d').drawImage(src,0,0); return c; }
 
 function makeSpecimen(kind){
-  const c=document.createElement('canvas'); c.width=880; c.height=560;
+  const c=document.createElement('canvas'); c.width=600; c.height=600;
   const x=c.getContext('2d');
   const rng=mulberry(kind==='B'?987654321:123456789);
   const noisy = (kind==='B');
-  const PW=44, PH=28;
+  const PW=44, PH=44;
   const buf=document.createElement('canvas'); buf.width=PW; buf.height=PH;
   const b=buf.getContext('2d');
   const px=(pxX,py,w,h,col)=>{ b.fillStyle=col; b.fillRect(pxX,py,w,h); };
   const bgCol = kind==='B' ? '#27779B' : '#2E88AE';
   px(0,0,PW,PH,bgCol);
-  px(0,0,PW,4,'rgba(255,255,255,.05)');
+  px(0,0,PW,6,'rgba(255,255,255,.05)');
   const SKIN='#E9B898', SKIN_D='#CE9678', SKIN_L='#F4CFAF';
   const HAIR='#191423', SHIRT='#241F31', WHITE='#F4F1EC', DARK='#0F0C14';
-  px(8,22,28,6,SHIRT);
-  px(19,19,6,3,SKIN_D);
-  px(20,19,4,3,SKIN);
-  px(15,7,14,13,SKIN);
-  px(17,7,10,2,SKIN_L);
-  px(17,4,10,2,HAIR);
-  px(15,5,14,3,HAIR);
-  px(15,8,2,7,HAIR); px(27,8,2,7,HAIR);
-  px(17,11,4,1,DARK); px(23,11,4,1,DARK);
+  px(8,32,28,12,SHIRT);
+  px(19,27,6,5,SKIN_D);
+  px(20,27,4,5,SKIN);
+  px(15,11,14,17,SKIN);
+  px(17,11,10,4,SKIN_L);
+  px(17,8,10,3,HAIR);
+  px(15,9,14,4,HAIR);
+  px(15,12,2,9,HAIR); px(27,12,2,9,HAIR);
+  px(17,16,4,1,DARK); px(23,16,4,1,DARK);
   if(!noisy){
-    px(17,13,4,1,WHITE); px(23,13,4,1,WHITE);
-    px(18,13,2,1,DARK); px(24,13,2,1,DARK);
+    px(17,18,4,2,WHITE); px(23,18,4,2,WHITE);
+    px(18,18,2,2,DARK); px(24,18,2,2,DARK);
   } else {
-    px(17,13,4,2,WHITE); px(23,13,4,2,WHITE);
-    px(17,14,4,1,'#E8A0A0'); px(23,14,4,1,'#E8A0A0');
-    px(18,13,1,2,DARK); px(25,13,2,2,DARK);
+    px(17,18,4,2,WHITE); px(23,18,4,2,WHITE);
+    px(17,19,4,1,'#E8A0A0'); px(23,19,4,1,'#E8A0A0');
+    px(18,18,2,2,DARK); px(25,18,2,2,DARK);
   }
-  px(21,14,2,2,SKIN_D);
-  px(20,17,4,1,'#5A2E2E');
+  px(21,20,2,3,SKIN_D);
+  px(20,24,4,2,'#5A2E2E');
   x.imageSmoothingEnabled=false;
-  x.drawImage(buf,0,0,PW,PH,0,0,880,560);
+  x.drawImage(buf,0,0,PW,PH,0,0,600,600);
   x.imageSmoothingEnabled=true;
   if(noisy){
     const snap=cloneCanvas(c);
     for(let i=0;i<24;i++){
-      const y=rng()*560, h=2+rng()*8, dx=(rng()-0.5)*14;
-      x.drawImage(snap, 0, y, 880, h, 0, y+dx, 880, h);
+      const y=rng()*600, h=2+rng()*8, dx=(rng()-0.5)*14;
+      x.drawImage(snap, 0, y, 600, h, 0, y+dx, 600, h);
     }
   }
-  grain(x,880,560, noisy?12:4, rng);
+  grain(x,600,600, noisy?12:4, rng);
   return c;
 }
 
@@ -862,11 +861,9 @@ function loadSpecimen(kind){
   refreshRun();
 }
 
-/* ============================================================
-   Media Preview
-   ============================================================ */
+/* Media Preview */
 function clearMedia(){
-  stage.querySelectorAll('img').forEach(n => n.remove());
+  stageWrap.querySelectorAll('img').forEach(n => n.remove());
 }
 
 function showPreview(){
@@ -874,7 +871,7 @@ function showPreview(){
   clearMedia();
   if(!src) return;
   preview.classList.add('on');
-  ribbon.textContent = state.specimen ? (state.specimen==='A'?'FFHQ Real Benchmark':'StyleGAN Synthetic') : 'Face Image Preview';
+  ribbon.textContent = state.specimen ? (state.specimen==='A'?'FFHQ Real Benchmark':'StyleGAN Synthetic') : 'Face Preview';
   heatOn = false;
   $('#heatBtn').setAttribute('aria-pressed','false');
   $('#heatBtn').textContent = T().heatOn;
@@ -882,10 +879,11 @@ function showPreview(){
   hideBBox();
 
   const img = new Image();
+  img.id = 'previewImg';
   img.src = (src instanceof HTMLCanvasElement) ? src.toDataURL('image/png') : src;
-  stage.insertBefore(img, heatCv);
+  stageWrap.insertBefore(img, heatCv);
   img.style.opacity = '0';
-  img.style.transition = 'opacity .4s var(--ease)';
+  img.style.transition = 'opacity .35s var(--ease)';
   const show = () => { img.style.opacity = '1'; drawMeta(); };
   if(img.complete) show(); else img.onload = show;
 }
@@ -895,8 +893,8 @@ function drawMeta(){
   const name = state.file ? state.file.name : ('specimen-' + state.specimen + '.png');
   rows.push(['file', name]);
   rows.push(['source', state.file ? (state.file.name.startsWith('clipboard') ? 'Clipboard Paste' : 'Uploaded File') : 'Synthetic Benchmark']);
-  rows.push(['size', state.file ? fmtBytes(state.file.size) : '880 × 560 canvas']);
-  const node = stage.querySelector('img');
+  rows.push(['size', state.file ? fmtBytes(state.file.size) : '600 × 600 canvas']);
+  const node = stageWrap.querySelector('img');
   if(node){
     const w = node.naturalWidth || node.width, h = node.naturalHeight || node.height;
     if(w) rows.push(['dimension', `${w} × ${h} px`]);
@@ -907,9 +905,7 @@ function drawMeta(){
 const fmtBytes = b => b<1024?b+' B' : b<1048576?(b/1024).toFixed(0)+' KB' : (b/1048576).toFixed(1)+' MB';
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* ============================================================
-   Real ResNet50 Inference via Backend API
-   ============================================================ */
+/* Real ResNet50 Inference via Backend API */
 const API_BASE = 'http://127.0.0.1:7861';
 
 async function callAPI(formData) {
@@ -1005,6 +1001,8 @@ async function runPipeline(){
     real_prob: apiResult.real_prob,
     threshold: apiResult.threshold,
     face_detected: apiResult.face_detected,
+    bbox: apiResult.bbox,
+    img_size: apiResult.img_size,
     checkpoint: apiResult.checkpoint,
     elapsed_s: apiResult.elapsed_s,
     seed: Math.random()
@@ -1013,7 +1011,11 @@ async function runPipeline(){
   pipeEl.classList.remove('on');
   paintVerdict(out);
   resultEl.classList.add('on');
-  resultEl.scrollIntoView({ behavior:'smooth', block:'nearest' });
+  
+  // Only scroll on small mobile screens
+  if(window.innerWidth <= 980){
+    resultEl.scrollIntoView({ behavior:'smooth', block:'start' });
+  }
 }
 
 /* Specimen pipeline simulation */
@@ -1030,7 +1032,7 @@ async function runPipelineSpecimen(steps){
     pipeFill.style.width = ((i+1)/steps.length * 100) + '%';
   }
   stage.classList.remove('busy');
-  const fakeProb = isFake ? 0.9998 : 0.0003;
+  const fakeProb = isFake ? 0.9998 : 0.0002;
   const out = {
     label: isFake ? 'FAKE' : 'REAL',
     conf: isFake ? fakeProb : (1 - fakeProb),
@@ -1038,6 +1040,8 @@ async function runPipelineSpecimen(steps){
     real_prob: 1 - fakeProb,
     threshold: 0.50,
     face_detected: true,
+    bbox: [180, 80, 420, 460],
+    img_size: [600, 600],
     checkpoint: 'deepfake_resnet50_best.pt (Specimen)',
     elapsed_s: 0.12,
     seed: isFake ? 0.98 : 0.12
@@ -1046,12 +1050,12 @@ async function runPipelineSpecimen(steps){
   pipeEl.classList.remove('on');
   paintVerdict(out);
   resultEl.classList.add('on');
-  resultEl.scrollIntoView({ behavior:'smooth', block:'nearest' });
+  if(window.innerWidth <= 980){
+    resultEl.scrollIntoView({ behavior:'smooth', block:'start' });
+  }
 }
 
-/* ============================================================
-   Verdict Painting
-   ============================================================ */
+/* Verdict Painting */
 function paintVerdict(out){
   const isFake = (out.label === 'FAKE');
   const acc = out.conf;
@@ -1071,10 +1075,28 @@ function paintVerdict(out){
   $('#fVal').textContent = (fShare * 100).toFixed(1) + '%';
   $('#rVal').textContent = ((1 - fShare) * 100).toFixed(1) + '%';
 
-  // Bounding box overlay on face preview
-  bboxTag.textContent = (isFake ? 'FAKE ' : 'REAL ') + (fShare * 100).toFixed(1) + '%';
+  // Dynamic Bounding Box Placement from MTCNN coordinates
+  if(out.bbox && out.img_size && out.img_size[0] > 0){
+    const [bx1, by1, bx2, by2] = out.bbox;
+    const [iw, ih] = out.img_size;
+    bbox.style.left = `${(bx1 / iw * 100).toFixed(2)}%`;
+    bbox.style.top = `${(by1 / ih * 100).toFixed(2)}%`;
+    bbox.style.width = `${((bx2 - bx1) / iw * 100).toFixed(2)}%`;
+    bbox.style.height = `${((by2 - by1) / ih * 100).toFixed(2)}%`;
+    bbox.classList.add('on');
+  } else {
+    // Whole image if no isolated face detected
+    bbox.style.left = '4%';
+    bbox.style.top = '4%';
+    bbox.style.width = '92%';
+    bbox.style.height = '92%';
+    bbox.classList.add('on');
+  }
+  
+  // Tag showing label and actual confidence (e.g. REAL 100.0%, FAKE 99.8%)
+  const confText = (acc * 100).toFixed(1) + '%';
+  bboxTag.textContent = `${out.label} ${confText}`;
   bbox.classList.toggle('real', !isFake);
-  bbox.classList.add('on');
 
   $('#fFill').style.width = '0%';
   $('#rFill').style.width = '0%';
@@ -1117,6 +1139,7 @@ function paintVerdict(out){
     real_probability: +out.real_prob.toFixed(4),
     decision_threshold: out.threshold || 0.50,
     face_detected_by_mtcnn: out.face_detected !== undefined ? out.face_detected : true,
+    face_bbox_coordinates: out.bbox || null,
     target_architecture: 'ResNet50 Binary Classifier',
     weights_checkpoint: out.checkpoint || 'deepfake_resnet50_best.pt',
     input_resolution: '3 × 224 × 224',
@@ -1152,9 +1175,9 @@ $('#heatBtn').addEventListener('click', () => {
 });
 
 function drawHeat(out){
-  const src = stage.querySelector('img');
-  const w = (src && src.naturalWidth) || 880;
-  const h = (src && src.naturalHeight) || 560;
+  const img = stageWrap.querySelector('img');
+  const w = (img && img.clientWidth) || 400;
+  const h = (img && img.clientHeight) || 400;
   heatCv.width = w; heatCv.height = h;
   const x = heatCv.getContext('2d');
   x.clearRect(0,0,w,h);
@@ -1226,11 +1249,6 @@ divider.addEventListener('pointermove', e => {
 ['pointerup','pointercancel'].forEach(e => divider.addEventListener(e, () => { dragging = false; divider.classList.remove('drag'); }));
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
-
-/* Navbar shrink on scroll */
-const topbar = document.querySelector('.topbar');
-const onScroll = () => topbar.classList.toggle('scrolled', window.scrollY > 24);
-window.addEventListener('scroll', onScroll, { passive:true }); onScroll();
 
 /* Default state */
 loadSpecimen('A');
