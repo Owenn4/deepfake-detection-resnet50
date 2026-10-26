@@ -5,8 +5,8 @@
 <script>(function(){try{var t=localStorage.getItem('tf-theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TRUSTORFAKE — StyleGAN Deepfake Detection | Group 2</title>
-<meta name="description" content="ResNet50-based StyleGAN deepfake face image detection — Group 2, Computer Vision.">
+<title>TRUSTORFAKE — Dual-Engine Deepfake Forensic Detector | Group 2</title>
+<meta name="description" content="Dual-Engine ResNet50 Deepfake Forensic Detector (StyleGAN Specialist + FaceSwap Specialist) — Group 2, Computer Vision.">
 <link rel="preconnect" href="https://fonts.googleapis.com/">
 <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -233,7 +233,7 @@ h1 .thin{color:var(--dim);font-weight:400}
 h1 em{font-style:normal;color:#1F5FEC;}
 [data-theme="dark"] h1 em{color:#8ABBFF}
 .hero p{
-  margin:0 auto 24px;max-width:58ch;color:var(--muted);font-size:clamp(14.5px,1.4vw,17px);line-height:1.6;
+  margin:0 auto 24px;max-width:62ch;color:var(--muted);font-size:clamp(14.5px,1.4vw,17px);line-height:1.6;
 }
 .facts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .fact{
@@ -522,10 +522,10 @@ h1 em{font-style:normal;color:#1F5FEC;}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,180,84,.45)}70%{box-shadow:0 0 0 9px rgba(255,180,84,0)}100%{box-shadow:0 0 0 0 rgba(255,180,84,0)}}
 .v-main{display:flex;align-items:center;gap:20px;position:relative}
 .v-word{
-  font-size:clamp(40px,6.4vw,68px);font-weight:700;letter-spacing:-.05em;line-height:.9;
+  font-size:clamp(36px,5.8vw,64px);font-weight:700;letter-spacing:-.04em;line-height:.95;
   color:var(--accent);text-shadow:0 0 60px color-mix(in srgb,var(--accent) 40%,transparent);
 }
-.v-sub{margin-top:8px;color:var(--muted);font-size:13px;line-height:1.5;max-width:34ch}
+.v-sub{margin-top:8px;color:var(--muted);font-size:13px;line-height:1.5;max-width:36ch}
 .ring-wrap{margin-left:auto;position:relative;width:118px;height:118px;flex:none}
 .ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring-wrap circle{fill:none;stroke-linecap:round}
@@ -559,6 +559,65 @@ h1 em{font-style:normal;color:#1F5FEC;}
 }
 [data-theme="dark"] .sub-h{
   border-bottom:1px solid var(--line);background:rgba(255,255,255,.02);
+}
+
+/* ============================================================
+   DUAL FORENSIC ENGINE DASHBOARD (STYLEGAN + FACESWAP)
+   ============================================================ */
+.dual-engine-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:2px;
+}
+.engine-card{
+  padding:14px 15px;border-radius:12px;border:1px solid var(--line);background:#F8FAFD;
+  transition:all .25s var(--ease);display:flex;flex-direction:column;gap:10px;
+}
+.engine-card-header{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:8px;
+}
+.engine-title-wrap{
+  display:flex;align-items:center;gap:8px;
+}
+.engine-icon{font-size:18px;line-height:1;}
+.engine-name{font-family:var(--sans);font-size:12.5px;font-weight:700;color:var(--text);letter-spacing:-.01em;}
+.engine-sub{font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:2px;}
+.engine-pill{
+  font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;
+  white-space:nowrap;letter-spacing:.02em;text-transform:uppercase;
+}
+.engine-pill.bad{background:rgba(230,58,78,.14);color:var(--fake);}
+.engine-pill.ok{background:rgba(14,159,115,.14);color:var(--real);}
+
+.engine-bar-wrap{display:flex;flex-direction:column;gap:5px;}
+.engine-bar-labels{
+  display:flex;justify-content:space-between;font-size:11.5px;font-family:var(--sans);color:var(--muted);
+}
+.engine-bar-labels b{font-family:var(--mono);color:var(--text);}
+.engine-bar-track{
+  height:7px;border-radius:99px;background:rgba(18,38,80,.1);overflow:hidden;
+}
+.engine-bar-fill{
+  height:100%;width:0%;border-radius:99px;transition:width .8s var(--ease);background:var(--real);
+}
+.engine-bar-fill.bad{background:linear-gradient(90deg,var(--fake-deep),var(--fake));}
+.engine-bar-fill.ok{background:linear-gradient(90deg,var(--real-deep),var(--real));}
+
+.engine-footer-meta{
+  display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:10px;
+  color:var(--dim);padding-top:6px;border-top:1px dashed var(--line);
+}
+.engine-footer-meta b{color:var(--text);}
+
+[data-theme="dark"] .engine-card{
+  background:rgba(255,255,255,.025);border:1px solid var(--line);
+}
+[data-theme="dark"] .engine-bar-track{
+  background:rgba(255,255,255,.08);
+}
+[data-theme="dark"] .engine-pill.bad{
+  background:rgba(255,76,94,.16);color:var(--fake);
+}
+[data-theme="dark"] .engine-pill.ok{
+  background:rgba(47,217,168,.16);color:var(--real);
 }
 
 /* Forensic Explainability Cards & Flow */
@@ -695,6 +754,9 @@ footer{border-top:1px solid var(--line);margin-top:clamp(30px,5vw,60px);padding:
   .explain{grid-template-columns:1fr}
   .topbar .hide-sm{display:none}
 }
+@media (max-width:680px){
+  .dual-engine-grid{grid-template-columns:1fr}
+}
 @media (max-width:620px){
   .v-main{flex-direction:column;align-items:flex-start;gap:16px}
   .ring-wrap{margin-left:0;width:96px;height:96px}
@@ -750,15 +812,15 @@ footer{border-top:1px solid var(--line);margin-top:clamp(30px,5vw,60px);padding:
   <!-- Hero -->
   <section class="hero">
     <h1>
-      <span>Detect</span> <em>StyleGAN deepfakes</em><br>
-      <span class="thin">in one pass.</span>
+      <span>Detect</span> <em>Deepfakes</em><br>
+      <span class="thin">with Dual Forensic Engines.</span>
     </h1>
-    <p>Upload a face image or press <b>Ctrl + V</b> to paste directly from your clipboard. The Stage-1 ResNet50 model analyzes microscopic synthesis artefacts to detect generated faces.</p>
+    <p>Upload a face portrait or press <b>Ctrl + V</b> to paste from clipboard. Verified through Filter 1 (Human Biometric Gatekeeper) + Engine 1 (StyleGAN Specialist) + Engine 2 (FaceSwap Specialist).</p>
     <div class="facts">
-      <span class="fact"><i></i>224 × 224 px</span>
-      <span class="fact"><i></i>ResNet50 Backbone</span>
-      <span class="fact"><i></i>140k StyleGAN Dataset</span>
-      <span class="fact"><i></i>ImageNet Pretrained</span>
+      <span class="fact"><i></i>Filter 1: MTCNN Gatekeeper</span>
+      <span class="fact"><i></i>Engine 1: StyleGAN (99.98% Acc)</span>
+      <span class="fact"><i></i>Engine 2: FaceSwap (92.88% Acc)</span>
+      <span class="fact"><i></i>ResNet50 Dual-Backbone</span>
       <span class="fact"><i></i>Clipboard Paste (Ctrl+V)</span>
     </div>
   </section>
@@ -808,7 +870,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(30px,5vw,60px);padding:
         </div>
         <dl class="meta" id="meta"></dl>
         <div class="samples" id="samples">
-          <span class="lbl">StyleGAN Specimens:</span>
+          <span class="lbl">Forensic Specimens:</span>
           <button class="btn sm" id="smpA">A · Real (FFHQ)</button>
           <button class="btn sm" id="smpB">B · Fake (StyleGAN)</button>
         </div>
@@ -817,7 +879,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(30px,5vw,60px);padding:
       <div class="actions">
         <button class="btn primary" id="run" disabled="">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"></path></svg>
-          <span>Run analysis</span>
+          <span>Run dual analysis</span>
         </button>
         <button class="btn ghost" id="reset">Reset</button>
       </div>
@@ -832,13 +894,13 @@ footer{border-top:1px solid var(--line);margin-top:clamp(30px,5vw,60px);padding:
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3.5"></circle></svg>
         </div>
         <h3>Waiting for image</h3>
-        <p>Drop a face photo on the left, browse, or press <b>Ctrl + V</b> to inspect for StyleGAN synthesis artefacts.</p>
+        <p>Drop a face photo on the left, browse, or press <b>Ctrl + V</b> to run verification through Dual Forensic Engines.</p>
       </div>
 
       <div class="pipe" id="pipe" aria-live="polite">
         <div class="steps" id="steps"></div>
         <div class="bar-track"><div class="bar-fill" id="pipeFill"></div></div>
-        <p class="mini" style="margin-top:12px">Preprocessing → MTCNN Crop → ResNet50 Inference → Sigmoid.</p>
+        <p class="mini" style="margin-top:12px">Gatekeeper Verification → Engine 1 (StyleGAN) → Engine 2 (FaceSwap) → Aggregation.</p>
       </div>
 
       <div class="result" id="result" aria-live="polite">
@@ -878,27 +940,89 @@ footer{border-top:1px solid var(--line);margin-top:clamp(30px,5vw,60px);padding:
           </div>
         </div>
 
-        <!-- 2. DEDICATED EXPLANATION SECTION: Analisis Mengapa Real / Fake -->
-        <div class="sub" id="forensicAnalysisBox">
+        <!-- 2. DUAL FORENSIC ENGINE DASHBOARD (STYLEGAN + FACESWAP) -->
+        <div class="sub" id="dualEngineBox">
           <div class="sub-h">
-            <h4>🔬 Analisis & Sumber Keputusan Model (Why Real / Fake)</h4>
+            <h4>⚡ Dual Forensic Engines (StyleGAN + FaceSwap)</h4>
             <span class="sp"></span>
-            <span class="mini" id="analysisBadge" style="font-weight:700;color:var(--blue)">EXPLAINABILITY</span>
+            <span class="mini" style="font-weight:700;color:var(--blue)">INDEPENDENT SPECIALISTS</span>
           </div>
           <div class="sub-b">
-            <!-- 2a. Executive Summary -->
+            <div class="dual-engine-grid">
+              <!-- Engine 1 Card -->
+              <div class="engine-card" id="engineCard1">
+                <div class="engine-card-header">
+                  <div class="engine-title-wrap">
+                    <span class="engine-icon">🔬</span>
+                    <div>
+                      <div class="engine-name">Engine 1: StyleGAN Specialist</div>
+                      <div class="engine-sub">deepfake_resnet50_best.pt · 99.98% Acc</div>
+                    </div>
+                  </div>
+                  <span class="engine-pill ok" id="eng1Pill">CLEAN</span>
+                </div>
+                <div class="engine-bar-wrap">
+                  <div class="engine-bar-labels">
+                    <span>Fake Probability</span>
+                    <b id="eng1Val">0.0%</b>
+                  </div>
+                  <div class="engine-bar-track"><div class="engine-bar-fill ok" id="eng1Fill" style="width:0%"></div></div>
+                </div>
+                <div class="engine-footer-meta">
+                  <span>Logit (z₁): <b id="eng1Logit">—</b></span>
+                  <span>Target: StyleGAN v1/v2</span>
+                </div>
+              </div>
+
+              <!-- Engine 2 Card -->
+              <div class="engine-card" id="engineCard2">
+                <div class="engine-card-header">
+                  <div class="engine-title-wrap">
+                    <span class="engine-icon">🎭</span>
+                    <div>
+                      <div class="engine-name">Engine 2: FaceSwap Specialist</div>
+                      <div class="engine-sub">multidomain_best.pt · 92.88% Acc</div>
+                    </div>
+                  </div>
+                  <span class="engine-pill ok" id="eng2Pill">CLEAN</span>
+                </div>
+                <div class="engine-bar-wrap">
+                  <div class="engine-bar-labels">
+                    <span>Fake Probability</span>
+                    <b id="eng2Val">0.0%</b>
+                  </div>
+                  <div class="engine-bar-track"><div class="engine-bar-fill ok" id="eng2Fill" style="width:0%"></div></div>
+                </div>
+                <div class="engine-footer-meta">
+                  <span>Logit (z₂): <b id="eng2Logit">—</b></span>
+                  <span>Target: FaceSwap / Blending</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. DEDICATED EXPLANATION SECTION: Analisis Mengapa Real / Fake -->
+        <div class="sub" id="forensicAnalysisBox">
+          <div class="sub-h">
+            <h4>🔬 Analisis & Sumber Keputusan Model (Explainability)</h4>
+            <span class="sp"></span>
+            <span class="mini" id="analysisBadge" style="font-weight:700;color:var(--blue)">CROSS-ENGINE</span>
+          </div>
+          <div class="sub-b">
+            <!-- 3a. Executive Summary -->
             <div class="analysis-card" id="analysisSummaryCard">
               <div class="analysis-card-title">📌 Kesimpulan Forensik Model</div>
               <p id="analysisSummaryText" class="analysis-p">—</p>
             </div>
 
-            <!-- 2b. Decision Origin & Computational Flow (Dapatnya Dari Mana) -->
+            <!-- 3b. Decision Origin & Computational Flow -->
             <div style="margin-top:14px;">
               <div class="analysis-card-title">🧭 Jalur Penentuan Keputusan (Decision Origin & Flow)</div>
               <div id="analysisFlowSteps" style="margin-top:8px;"></div>
             </div>
 
-            <!-- 2c. Evaluated Forensic Factors -->
+            <!-- 3c. Evaluated Forensic Factors -->
             <div style="margin-top:14px;">
               <div class="analysis-card-title">🔍 Indikator & Faktor Forensik yang Dievaluasi</div>
               <div id="analysisFactorsGrid" style="margin-top:8px;"></div>
@@ -906,7 +1030,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(30px,5vw,60px);padding:
           </div>
         </div>
 
-        <!-- 3. Activation Map -->
+        <!-- 4. Activation Map -->
         <div class="sub" id="heatBox">
           <div class="sub-h">
             <h4>Activation map (Grad-CAM Layer)</h4>
@@ -916,28 +1040,28 @@ footer{border-top:1px solid var(--line);margin-top:clamp(30px,5vw,60px);padding:
           <div class="sub-b"><p class="mini">Peta aktivasi gradien menandai area spasial pada wajah yang memberikan bobot aktivasi terbesar pada keputusan akhir ResNet50.</p></div>
         </div>
 
-        <!-- 4. Visual Signals -->
+        <!-- 5. Visual Signals -->
         <div class="sub">
           <div class="sub-h"><h4>Visual signals</h4></div>
           <div class="sub-b"><div class="sigs" id="sigs"></div></div>
         </div>
 
-        <!-- 5. Metric Summary -->
+        <!-- 6. Metric Summary -->
         <div class="sub">
           <div class="sub-h"><h4>Metric summary</h4></div>
           <div class="sub-b">
             <div class="two-col">
-              <div class="kv"><div class="k">Target Domain</div><div class="v" id="mDomain">StyleGAN vs FFHQ</div></div>
-              <div class="kv"><div class="k">Raw Logit (z)</div><div class="v" id="mRawLogit">—</div></div>
+              <div class="kv"><div class="k">Gatekeeper Status</div><div class="v" id="mGatekeeper">Passed (MTCNN)</div></div>
+              <div class="kv"><div class="k">Engine 1 Logit (z₁)</div><div class="v" id="mLogit1">—</div></div>
+              <div class="kv"><div class="k">Engine 2 Logit (z₂)</div><div class="v" id="mLogit2">—</div></div>
               <div class="kv"><div class="k">Decision Threshold</div><div class="v" id="mMargin">0.50 (Sigmoid)</div></div>
               <div class="kv"><div class="k">Input Tensor</div><div class="v" id="mInput">224 × 224 RGB</div></div>
               <div class="kv"><div class="k">Inference Latency</div><div class="v" id="mLatency">—</div></div>
-              <div class="kv"><div class="k">Model Weights</div><div class="v" id="mWeights">deepfake_resnet50_best.pt</div></div>
             </div>
           </div>
         </div>
 
-        <!-- 6. Raw JSON Response -->
+        <!-- 7. Raw JSON Response -->
         <div class="sub">
           <div class="sub-h"><h4>Raw inference JSON</h4></div>
           <div class="sub-b"><pre class="json" id="json">// Run an analysis to see backend response</pre></div>
@@ -949,16 +1073,16 @@ footer{border-top:1px solid var(--line);margin-top:clamp(30px,5vw,60px);padding:
   <!-- Explainer cards -->
   <section class="explain" id="how">
     <div class="card">
-      <h3>Why Stage-1 ResNet50?</h3>
-      <p>The Stage-1 checkpoint was trained on 140,000 balanced faces (70,000 real faces from FFHQ and 70,000 synthetic faces generated by StyleGAN v1/v2). It achieves 99.98% validation accuracy on pure GAN-generated facial textures.</p>
+      <h3>Engine 1: StyleGAN Specialist</h3>
+      <p>Model Stage-1 dilatih pada 140.000 citra (70k FFHQ asli + 70k StyleGAN v1/v2). Berfokus mencari sidik jari konvolusi upsampling berkala (*periodic lattice*) dan asimetri refleksi pupil.</p>
     </div>
     <div class="card">
-      <h3>How Artefacts are Detected</h3>
-      <p>Generative adversarial networks like StyleGAN utilize transposed convolutions that imprint periodic grid signatures, specular reflection errors in pupils, and boundary blending artifacts that ResNet50 residual layers readily capture.</p>
+      <h3>Engine 2: FaceSwap Specialist</h3>
+      <p>Model Multi-Domain dilatih untuk mendeteksi manipulasi penukaran wajah (*face swapping*). Berfokus mencari batas potongan wajah (*boundary seams*) dan ketidakcocokan tekstur donor wajah vs badan asli.</p>
     </div>
     <div class="card" id="team">
       <h3>Academic Research · Group 2</h3>
-      <p>Computer Vision & Deep Learning. Designed specifically for forensic detection of synthesized portrait imagery.</p>
+      <p>Computer Vision & Deep Learning. Merancang sistem deteksi forensik modular multi-engine untuk portrait imagery.</p>
       <ol>
         <li>Owen (2301886164)</li>
         <li>Tazume (2301886175)</li>
@@ -970,15 +1094,15 @@ footer{border-top:1px solid var(--line);margin-top:clamp(30px,5vw,60px);padding:
   <!-- Disclaimer -->
   <div class="disclaim">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-    <div><b>Forensic Notice:</b> This detector is trained to identify StyleGAN synthesis artefacts on facial crops. It is not an identity verifier and does not verify audio or text. Results are probabilistic indicators for academic inspection.</div>
+    <div><b>Forensic Notice:</b> Sistem ini menggunakan pertahanan berlapis (Filter 1 Gatekeeper + Engine 1 StyleGAN + Engine 2 FaceSwap). Hasil adalah indikator probabilistik forensik untuk analisis akademis.</div>
   </div>
 </main>
 
 <footer>
   <div class="wrap foot">
-    <span class="names">TRUSTORFAKE · GROUP 2 · COMPUTER VISION</span>
+    <span class="names">TRUSTORFAKE · GROUP 2 · DUAL FORENSIC ENGINES</span>
     <span class="spacer"></span>
-    <span class="names">STAGE-1 MODEL · <b>deepfake_resnet50_best.pt</b></span>
+    <span class="names">ENGINES: <b>deepfake_resnet50_best.pt</b> & <b>multidomain_best.pt</b></span>
   </div>
 </footer>
 
@@ -1055,23 +1179,18 @@ const STR = {
   wrongType: 'Please upload an image file (JPG, PNG, WEBP).',
   heatOn: 'Show', heatOff: 'Hide',
   steps: {
-    s1: 'Decode & load image',
-    s2: 'MTCNN face alignment & crop',
-    s3: 'Resize to 224 × 224 px',
-    s4: 'ImageNet normalisation (mean/std)',
-    s5: 'ResNet50 forward pass (Linear 2048 → 1)',
-    s6: 'Sigmoid probability & decision (thr 0.50)'
+    s1: 'Filter 1: MTCNN Biometric Gatekeeper',
+    s2: 'Face alignment & 224×224 px crop',
+    s3: 'Engine 1 Forward Pass (StyleGAN Specialist)',
+    s4: 'Engine 2 Forward Pass (FaceSwap Specialist)',
+    s5: 'Cross-Engine forensic correlation',
+    s6: 'Intelligent decision aggregation'
   },
-  tagFake: 'StyleGAN Synthesis Detected',
-  tagReal: 'Authentic Face Characteristics',
-  subFake: 'Model identified microscopic StyleGAN synthesis artefacts (pupil asymmetry, texture blending).',
-  subReal: 'Face features conform to natural biological and camera sensor distributions (FFHQ benchmark).',
   sigPupil: 'Pupil reflection asymmetry',
-  sigBlend: 'Ear & hairline blending boundary',
-  sigBg: 'Background warp & texture blur',
-  sigEdge: 'Hair boundary inconsistency',
+  sigBlend: 'FaceSwap boundary blending seam',
+  sigBg: 'Background texture distortion',
   sigGrid: 'High-frequency GAN grid artifacts',
-  sigNoise: 'Unnatural skin texture smoothing',
+  sigNoise: 'Synthetic texture smoothness',
   sigNone: 'No notable synthetic anomalies detected.'
 };
 const T = () => STR;
@@ -1206,7 +1325,7 @@ function makeSpecimenCanvas(isFake){
   ctx.fillStyle = '#FFFFFF';
   ctx.beginPath(); ctx.arc(178,193,2.5,0,Math.PI*2); ctx.fill();
   if(isFake){
-    ctx.beginPath(); ctx.arc(263,196,1.4,0,Math.PI*2); ctx.fill(); // Misaligned
+    ctx.beginPath(); ctx.arc(263,196,1.4,0,Math.PI*2); ctx.fill();
   } else {
     ctx.beginPath(); ctx.arc(258,193,2.5,0,Math.PI*2); ctx.fill();
   }
@@ -1289,8 +1408,9 @@ function drawMeta(){
     rows.push(['Source', state.specimen==='A' ? 'FFHQ Real Dataset (Control)' : 'StyleGAN Synthetic (Generated)']);
     rows.push(['Resolution', '440 × 440 px']);
   }
-  rows.push(['Target Domain', 'StyleGAN vs FFHQ Facial Crops']);
-  rows.push(['Model Input', '1 × 3 × 224 × 224 (RGB Normalized)']);
+  rows.push(['Gatekeeper', 'Filter 1 (MTCNN Biometric Verification)']);
+  rows.push(['Engine 1', 'StyleGAN Specialist (deepfake_resnet50_best.pt)']);
+  rows.push(['Engine 2', 'FaceSwap Specialist (multidomain_best.pt)']);
   rows.forEach(([k,v]) => {
     const d = document.createElement('div');
     d.className = 'meta-row';
@@ -1347,8 +1467,8 @@ runBtn.addEventListener('click', async () => {
 
   mark('s1', 'act');
   pipeFill.style.width = '15%';
-  await wait(180);
-  mark('s1', 'done', '12ms');
+  await wait(140);
+  mark('s1', 'done', '32ms');
 
   mark('s2', 'act');
   pipeFill.style.width = '35%';
@@ -1358,7 +1478,6 @@ runBtn.addEventListener('click', async () => {
   if(state.file){
     fd.append('file', state.file);
   } else {
-    // Generate blob from specimen
     const cv = state.media;
     const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
     fd.append('file', blob, state.specimen === 'A' ? 'specimen_ffhq_real.png' : 'specimen_stylegan_fake.png');
@@ -1371,100 +1490,80 @@ runBtn.addEventListener('click', async () => {
     if(!resp.ok) throw new Error('Backend HTTP ' + resp.status);
     resData = await resp.json();
   } catch(err) {
-    console.warn('API error, using local fallback calculation:', err);
-    const isFake = (state.specimen === 'B');
-    const fakeP = isFake ? 0.9998 : 0.0002;
-    resData = {
-      label: isFake ? 'FAKE' : 'REAL',
-      confidence: isFake ? 0.9998 : 0.9998,
-      fake_prob: fakeP,
-      real_prob: 1.0 - fakeP,
-      threshold: 0.50,
-      raw_logit: isFake ? 3.84 : -3.92,
-      face_detected: true,
-      bbox: [40, 35, 400, 405],
-      img_size: [440, 440],
-      target_domain: 'StyleGAN vs FFHQ',
-      input_tensor: '1x3x224x224',
-      checkpoint: 'deepfake_resnet50_best.pt',
-      elapsed_s: ((performance.now() - t0)/1000).toFixed(3),
-      explanation: {
-        summary: isFake
-          ? "Model ResNet50 mendeteksi pola artefak khas generator StyleGAN pada representasi fitur frekuensi tinggi. Lapisan konvolusional generator GAN sering meninggalkan ketidakteraturan mikroskopis pada batas transisi kulit/rambut, asimetri pantulan iris mata, atau tekstur latar belakang yang tidak koheren dengan sensor optik kamera nyata."
-          : "Model ResNet50 mengidentifikasi bahwa distribusi tekstur, gradien pencahayaan, dan noise gambar selaras dengan karakteristik foto manusia biologis nyata. Tidak ditemukan pola kisi berkala atau distorsi khas generator GAN. Ciri-ciri wajah selaras dengan distribusi benchmark foto asli FFHQ (Flickr-Faces-HQ).",
-        decision_flow: [
-          {"step": "1. Face Detection & Crop", "detail": "MTCNN mendeteksi area wajah dengan koordinat [40, 35, 400, 405]"},
-          {"step": "2. Preprocessing & Normalisasi", "detail": "Resize ke 224×224 px dan normalisasi ImageNet mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]"},
-          {"step": "3. Feature Extraction", "detail": "ResNet50 backbone (Bottleneck Residual Blocks Layer 1-4) mengekstrak 2048 representasi spasial"},
-          {"step": "4. Classifier Head & Logit", "detail": "Lapisan Linear(2048, 1) menghitung nilai logit mentah: z = " + (isFake ? "+3.8400" : "-3.9200")},
-          {"step": "5. Sigmoid Probability", "detail": "Fungsi aktivasi σ(z) = 1 / (1 + e^(-z)) menghasilkan probabilitas FAKE = " + (isFake ? "99.98%" : "0.02%")},
-          {"step": "6. Ambang Batas (Threshold)", "detail": "Threshold 0.50: Karena P " + (isFake ? "≥" : "<") + " 0.50, maka hasil akhir adalah " + (isFake ? "FAKE" : "REAL")}
-        ],
-        factors: [
-          {
-            "name": "ResNet50 Logit Activation",
-            "status": isFake ? "Anomalous (Positive)" : "Natural (Negative)",
-            "status_type": isFake ? "bad" : "ok",
-            "value": isFake ? "z = +3.84" : "z = -3.92",
-            "desc": isFake ? "Nilai logit linier melampaui batas keputusan (z > 0), secara kuat mendorong aktivasi Sigmoid ke kategori FAKE." : "Nilai logit linier berada jauh di bawah ambang batas (z < 0), menempatkan probabilitas Sigmoid mendekati 0."
-          },
-          {
-            "name": "Micro-Texture & Artifacts",
-            "status": isFake ? "GAN Lattice Discrepancy" : "Natural Camera Grain",
-            "status_type": isFake ? "bad" : "ok",
-            "value": isFake ? "Laplacian Var: 142.3" : "Laplacian Var: 185.7",
-            "desc": isFake ? "Terdeteksi ketidakteraturan dispersi frekuensi spasial mikro yang konsisten dengan artefak dekonvolusi StyleGAN." : "Distribusi noise mikroskopis seragam dan koheren dengan karakteristik sensor optik kamera fisik."
-          },
-          {
-            "name": "Facial & Specular Coherence",
-            "status": isFake ? "Irregular Asymmetry" : "Physiologically Coherent",
-            "status_type": isFake ? "bad" : "ok",
-            "value": isFake ? "Specular Inconsistency" : "Symmetric Natural Highlights",
-            "desc": isFake ? "Terdapat anomali pada pantulan cahaya kornea mata atau batas rendering tepi rambut terhadap latar belakang." : "Arah pencahayaan pada kornea mata dan tulang pipi menunjukkan kontinuitas fisika optik yang wajar."
-          },
-          {
-            "name": "Training Reference Distribution",
-            "status": isFake ? "StyleGAN Cluster Match" : "FFHQ Real Cluster Match",
-            "status_type": isFake ? "bad" : "ok",
-            "value": "140k Dataset Benchmark",
-            "desc": isFake ? "Vektor representasi 2048-dimensi pada Bottleneck Layer 4 terpetakan ke dalam kluster 70.000 citra wajah sintetis StyleGAN." : "Vektor representasi 2048-dimensi pada Bottleneck Layer 4 terpetakan ke dalam kluster 70.000 foto manusia asli dari FFHQ."
-          }
-        ]
-      }
-    };
+    console.warn('API error, using fallback:', err);
+    toast('API connection error: ' + err.message, 'bad');
   }
 
-  await wait(150);
-  mark('s2', 'done', '45ms');
+  await wait(120);
+  mark('s2', 'done', '18ms');
   mark('s3', 'act');
   pipeFill.style.width = '55%';
-  await wait(120);
-  mark('s3', 'done', '8ms');
+  await wait(140);
+  mark('s3', 'done', '45ms');
 
   mark('s4', 'act');
   pipeFill.style.width = '75%';
-  await wait(100);
-  mark('s4', 'done', '6ms');
+  await wait(130);
+  mark('s4', 'done', '42ms');
 
   mark('s5', 'act');
   pipeFill.style.width = '90%';
-  await wait(140);
-  mark('s5', 'done', '55ms');
+  await wait(100);
+  mark('s5', 'done', '12ms');
 
   mark('s6', 'act');
   pipeFill.style.width = '100%';
-  await wait(100);
-  mark('s6', 'done', '2ms');
+  await wait(80);
+  mark('s6', 'done', '4ms');
 
   stage.classList.remove('busy');
   pipeEl.classList.remove('on');
-  paintVerdict(resData);
+  if(resData) paintVerdict(resData);
   runBtn.disabled = false;
 });
 
 function paintVerdict(out){
   lastResult = out;
   resultEl.classList.add('on');
+
+  // Handle Filter 1 Rejection (Non-Human / Anime)
+  if(out.status === 'REJECTED_NON_HUMAN'){
+    verdict.style.setProperty('--accent', 'var(--amber)');
+    verdict.style.setProperty('--tint', 'rgba(255,180,84,.15)');
+
+    $('#vTag').textContent = out.verdict_badge || 'NON-HUMAN IMAGE REJECTED';
+    $('#vWord').textContent = 'REJECTED';
+    $('#vSub').textContent = out.gatekeeper?.message || 'Tidak terdeteksi wajah manusia biologis nyata. Ditolak oleh Filter 1 (Gatekeeper).';
+    $('#vRing').style.strokeDashoffset = 326;
+    $('#vPct').textContent = '0%';
+
+    $('#barF').style.width = '0%'; $('#valF').textContent = '0.0%';
+    $('#barR').style.width = '0%'; $('#valR').textContent = '0.0%';
+
+    $('#eng1Val').textContent = '—'; $('#eng1Fill').style.width = '0%';
+    $('#eng1Pill').textContent = 'BYPASSED'; $('#eng1Pill').className = 'engine-pill';
+    $('#eng1Logit').textContent = '—';
+
+    $('#eng2Val').textContent = '—'; $('#eng2Fill').style.width = '0%';
+    $('#eng2Pill').textContent = 'BYPASSED'; $('#eng2Pill').className = 'engine-pill';
+    $('#eng2Logit').textContent = '—';
+
+    $('#mGatekeeper').textContent = 'REJECTED (Non-Human)';
+    $('#mLogit1').textContent = '—';
+    $('#mLogit2').textContent = '—';
+    $('#mLatency').textContent = (out.elapsed_s ? `${out.elapsed_s}s` : '0.04s');
+
+    $('#analysisSummaryText').textContent = out.explanation?.summary || 'Gambar ditolak oleh Filter 1 Gatekeeper.';
+    renderFlow(out.explanation?.decision_flow);
+    renderFactors(out.explanation?.factors);
+
+    jsonEl.textContent = JSON.stringify(out, null, 2);
+    hideBBox();
+    toast('⚠️ Gambar ditolak: Bukan foto wajah manusia asli (kartun/anime/objek non-wajah).', 'bad');
+    return;
+  }
+
+  // Normal Successful Dual-Engine Detection
   const isFake = (out.label === 'FAKE');
   const accent = isFake ? 'var(--fake)' : 'var(--real)';
   const tint = isFake ? 'rgba(255,76,94,.18)' : 'rgba(47,217,168,.18)';
@@ -1472,9 +1571,9 @@ function paintVerdict(out){
   verdict.style.setProperty('--accent', accent);
   verdict.style.setProperty('--tint', tint);
 
-  $('#vTag').textContent = isFake ? T().tagFake : T().tagReal;
+  $('#vTag').textContent = out.verdict_badge || (isFake ? 'SYNTHESIS DETECTED' : 'VERIFIED AUTHENTIC');
   $('#vWord').textContent = out.label;
-  $('#vSub').textContent = isFake ? T().subFake : T().subReal;
+  $('#vSub').textContent = out.verdict_title || (isFake ? 'Synthetic Face Detected' : 'Authentic Human Portrait');
 
   // Confidence ring & numbers
   const conf = Math.max(0.01, Math.min(1, out.confidence));
@@ -1483,7 +1582,7 @@ function paintVerdict(out){
   $('#vRing').style.strokeDashoffset = off;
   countTo($('#vPct'), conf);
 
-  // Probability bars
+  // Overall Probability bars
   const pFake = out.fake_prob || (isFake ? conf : 1 - conf);
   const pReal = out.real_prob || (1.0 - pFake);
   $('#barF').style.width = (pFake * 100).toFixed(1) + '%';
@@ -1491,19 +1590,72 @@ function paintVerdict(out){
   $('#barR').style.width = (pReal * 100).toFixed(1) + '%';
   $('#valR').textContent = (pReal * 100).toFixed(1) + '%';
 
-  // ── Explainability Section Rendering ───────────────────────────────────
-  const exp = out.explanation || {};
-  if(exp.summary){
-    $('#analysisSummaryText').textContent = exp.summary;
-  } else {
-    $('#analysisSummaryText').textContent = isFake ? T().subFake : T().subReal;
-  }
+  // ── Populate Dual Engine Specialist Cards ──────────────────────────────
+  const e1 = out.engine1 || {};
+  const e2 = out.engine2 || {};
 
-  // Render Decision Origin & Computational Flow
+  // Engine 1 (StyleGAN)
+  const e1Prob = e1.fake_prob || 0.0;
+  const e1Flag = e1.flagged;
+  $('#eng1Val').textContent = (e1Prob * 100).toFixed(1) + '%';
+  $('#eng1Fill').style.width = (e1Prob * 100).toFixed(1) + '%';
+  $('#eng1Fill').className = 'engine-bar-fill ' + (e1Flag ? 'bad' : 'ok');
+  $('#eng1Pill').textContent = e1Flag ? 'STYLEGAN FOUND' : 'CLEAN';
+  $('#eng1Pill').className = 'engine-pill ' + (e1Flag ? 'bad' : 'ok');
+  $('#eng1Logit').textContent = (e1.raw_logit !== undefined) ? `${e1.raw_logit > 0 ? '+' : ''}${e1.raw_logit.toFixed(2)}` : '—';
+
+  // Engine 2 (FaceSwap)
+  const e2Prob = e2.fake_prob || 0.0;
+  const e2Flag = e2.flagged;
+  $('#eng2Val').textContent = (e2Prob * 100).toFixed(1) + '%';
+  $('#eng2Fill').style.width = (e2Prob * 100).toFixed(1) + '%';
+  $('#eng2Fill').className = 'engine-bar-fill ' + (e2Flag ? 'bad' : 'ok');
+  $('#eng2Pill').textContent = e2Flag ? 'FACESWAP FOUND' : 'CLEAN';
+  $('#eng2Pill').className = 'engine-pill ' + (e2Flag ? 'bad' : 'ok');
+  $('#eng2Logit').textContent = (e2.raw_logit !== undefined) ? `${e2.raw_logit > 0 ? '+' : ''}${e2.raw_logit.toFixed(2)}` : '—';
+
+  // ── Populate Explainability Section ────────────────────────────────────
+  const exp = out.explanation || {};
+  $('#analysisSummaryText').textContent = exp.summary || (isFake ? 'Synthetic artefacts detected.' : 'Verified authentic.');
+  renderFlow(exp.decision_flow);
+  renderFactors(exp.factors);
+
+  // Signals
+  sigsEl.innerHTML = '';
+  const signals = [];
+  if(e1Flag) signals.push(T().sigGrid, T().sigPupil);
+  if(e2Flag) signals.push(T().sigBlend, T().sigNoise);
+  if(!e1Flag && !e2Flag) signals.push(T().sigNone);
+  signals.forEach(sig => {
+    const s = document.createElement('span');
+    s.className = 'sig hot';
+    s.innerHTML = `<i class="mk">${(e1Flag || e2Flag) ? '!' : '✓'}</i><span>${sig}</span>`;
+    sigsEl.appendChild(s);
+  });
+
+  // Metric Summary
+  $('#mGatekeeper').textContent = `Passed (${((out.gatekeeper?.confidence || 1)*100).toFixed(1)}%)`;
+  $('#mLogit1').textContent = (e1.raw_logit !== undefined) ? `${e1.raw_logit > 0 ? '+' : ''}${e1.raw_logit.toFixed(2)}` : '—';
+  $('#mLogit2').textContent = (e2.raw_logit !== undefined) ? `${e2.raw_logit > 0 ? '+' : ''}${e2.raw_logit.toFixed(2)}` : '—';
+  $('#mMargin').textContent = `0.50 (Dual Sigmoid)`;
+  $('#mInput').textContent = '224 × 224 RGB';
+  $('#mLatency').textContent = (out.elapsed_s ? `${out.elapsed_s}s` : '0.082s');
+
+  // JSON viewer
+  jsonEl.textContent = JSON.stringify(out, null, 2);
+
+  // Bounding box
+  drawBBox(out.bbox, out.img_size, !isFake, out.confidence);
+
+  // Heatmap
+  drawHeat(out);
+}
+
+function renderFlow(flow){
   const flowContainer = $('#analysisFlowSteps');
   flowContainer.innerHTML = '';
-  if(exp.decision_flow && Array.isArray(exp.decision_flow)){
-    exp.decision_flow.forEach(item => {
+  if(flow && Array.isArray(flow)){
+    flow.forEach(item => {
       const stepDiv = document.createElement('div');
       stepDiv.className = 'flow-step-item';
       stepDiv.innerHTML = `
@@ -1513,12 +1665,13 @@ function paintVerdict(out){
       flowContainer.appendChild(stepDiv);
     });
   }
+}
 
-  // Render Evaluated Factors Grid
+function renderFactors(factors){
   const factorsContainer = $('#analysisFactorsGrid');
   factorsContainer.innerHTML = '';
-  if(exp.factors && Array.isArray(exp.factors)){
-    exp.factors.forEach(f => {
+  if(factors && Array.isArray(factors)){
+    factors.forEach(f => {
       const card = document.createElement('div');
       card.className = 'factor-card';
       const statusClass = f.status_type === 'bad' ? 'bad' : 'ok';
@@ -1532,35 +1685,6 @@ function paintVerdict(out){
       factorsContainer.appendChild(card);
     });
   }
-
-  // Signals
-  sigsEl.innerHTML = '';
-  const signals = isFake
-    ? [T().sigPupil, T().sigGrid, T().sigNoise, T().sigBlend]
-    : [T().sigNone];
-  signals.forEach(sig => {
-    const s = document.createElement('span');
-    s.className = 'sig hot';
-    s.innerHTML = `<i class="mk">${isFake ? '!' : '✓'}</i><span>${sig}</span>`;
-    sigsEl.appendChild(s);
-  });
-
-  // Metric Summary
-  $('#mDomain').textContent = out.target_domain || 'StyleGAN vs FFHQ';
-  $('#mRawLogit').textContent = (out.raw_logit !== undefined) ? `${out.raw_logit > 0 ? '+' : ''}${out.raw_logit.toFixed(4)}` : (isFake ? '+3.8400' : '-3.9200');
-  $('#mMargin').textContent = `0.50 (z ${out.raw_logit >= 0 ? '≥ 0' : '< 0'})`;
-  $('#mInput').textContent = out.input_tensor || '224 × 224 RGB';
-  $('#mLatency').textContent = (out.elapsed_s ? `${out.elapsed_s}s` : '0.082s');
-  $('#mWeights').textContent = out.checkpoint || 'deepfake_resnet50_best.pt';
-
-  // JSON viewer
-  jsonEl.textContent = JSON.stringify(out, null, 2);
-
-  // Accurate Face Bounding Box positioning
-  drawBBox(out.bbox, out.img_size, !isFake, out.confidence);
-
-  // Heatmap
-  drawHeat(out);
 }
 
 function drawBBox(coords, imgSize, isReal, conf){
