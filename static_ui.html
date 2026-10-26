@@ -99,7 +99,7 @@ body{
 .topbar{
   position:sticky;top:0;z-index:50;
   width:100%;margin:0 auto;
-  background:rgba(255,255,255,.88);
+  background:rgba(255,255,255,.9);
   backdrop-filter:blur(18px) saturate(140%);
   -webkit-backdrop-filter:blur(18px) saturate(140%);
   border-bottom:1px solid var(--line);
@@ -371,6 +371,39 @@ h1 em{font-style:normal;color:#1F5FEC;}
 .sub-b{padding:14px}
 .mini{font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.06em}
 
+/* Forensic Analysis Cards & Flow */
+.analysis-card{
+  padding:14px 16px;border-radius:12px;background:#F8FAFD;border:1px solid var(--line);
+}
+.analysis-card-title{
+  font-family:var(--sans);font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:6px;
+  display:flex;align-items:center;gap:6px;
+}
+.analysis-p{
+  margin:0;font-size:13px;line-height:1.65;color:var(--text);
+}
+.flow-step-item{
+  display:flex;gap:12px;padding:8px 12px;border-radius:9px;background:#FFFFFF;border:1px solid rgba(18,38,80,.08);
+  margin-bottom:6px;font-size:12.5px;align-items:flex-start;
+}
+.flow-step-num{
+  font-family:var(--mono);font-weight:700;color:var(--blue);font-size:11.5px;min-width:145px;flex:none;
+}
+.flow-step-desc{color:var(--text);flex:1;line-height:1.5;}
+.factor-card{
+  padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#FFFFFF;margin-bottom:8px;
+}
+.factor-header{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;
+}
+.factor-name{font-weight:600;font-size:12.5px;color:var(--text);}
+.factor-status{
+  font-family:var(--mono);font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap;
+}
+.factor-status.bad{background:rgba(230,58,78,.12);color:var(--fake);}
+.factor-status.ok{background:rgba(14,159,115,.12);color:var(--real);}
+.factor-desc{font-size:12px;color:var(--muted);line-height:1.5;margin:0;}
+
 .sigs{display:flex;flex-wrap:wrap;gap:7px}
 .sig{
   display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border-radius:10px;
@@ -545,6 +578,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(30px,5vw,60px);padding:
       </div>
 
       <div class="result" id="result" aria-live="polite">
+        <!-- 1. Verdict Card -->
         <div class="verdict" id="verdict">
           <div class="v-head">
             <span class="tag"><i></i><span id="vTag">—</span></span>
@@ -572,32 +606,64 @@ footer{border-top:1px solid var(--line);margin-top:clamp(30px,5vw,60px);padding:
           </div>
         </div>
 
+        <!-- 2. DEDICATED EXPLANATION SECTION: Analisis Mengapa Real / Fake -->
+        <div class="sub" id="forensicAnalysisBox">
+          <div class="sub-h">
+            <h4>🔬 Analisis & Sumber Keputusan Model (Why Real / Fake)</h4>
+            <span class="sp"></span>
+            <span class="mini" id="analysisBadge" style="font-weight:700;color:var(--blue)">EXPLAINABILITY</span>
+          </div>
+          <div class="sub-b">
+            <!-- 2a. Executive Summary -->
+            <div class="analysis-card" id="analysisSummaryCard">
+              <div class="analysis-card-title">📌 Kesimpulan Forensik Model</div>
+              <p id="analysisSummaryText" class="analysis-p">—</p>
+            </div>
+
+            <!-- 2b. Decision Origin & Computational Flow (Dapatnya Dari Mana) -->
+            <div style="margin-top:14px;">
+              <div class="analysis-card-title">🧭 Jalur Penentuan Keputusan (Decision Origin & Flow)</div>
+              <div id="analysisFlowSteps" style="margin-top:8px;"></div>
+            </div>
+
+            <!-- 2c. Evaluated Forensic Factors -->
+            <div style="margin-top:14px;">
+              <div class="analysis-card-title">🔍 Indikator & Faktor Forensik yang Dievaluasi</div>
+              <div id="analysisFactorsGrid" style="margin-top:8px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Activation Map -->
         <div class="sub" id="heatBox">
           <div class="sub-h">
-            <h4>Activation map</h4>
+            <h4>Activation map (Grad-CAM Layer)</h4>
             <span class="sp"></span>
             <button class="btn sm" id="heatBtn" aria-pressed="false">Show</button>
           </div>
-          <div class="sub-b"><p class="mini">The highlighted activation heatmap marks the facial regions that influenced the model decision most.</p></div>
+          <div class="sub-b"><p class="mini">Peta aktivasi gradien menandai area spasial pada wajah yang memberikan bobot aktivasi terbesar pada keputusan akhir ResNet50.</p></div>
         </div>
 
+        <!-- 4. Visual Signals -->
         <div class="sub">
           <div class="sub-h"><h4>Visual signals</h4></div>
           <div class="sub-b"><div class="sigs" id="sigs"></div></div>
         </div>
 
+        <!-- 5. Metric Summary -->
         <div class="sub">
           <div class="sub-h"><h4>Metric summary</h4></div>
           <div class="sub-b">
             <div class="two-col">
               <div class="kv"><div class="k">Target Domain</div><div class="v" id="mDomain">StyleGAN vs FFHQ</div></div>
-              <div class="kv"><div class="k">Input Tensor</div><div class="v" id="mInput">224 × 224 RGB</div></div>
+              <div class="kv"><div class="k">Raw Logit (z)</div><div class="v" id="mRawLogit">—</div></div>
               <div class="kv"><div class="k">Decision Threshold</div><div class="v" id="mMargin">0.50 (Sigmoid)</div></div>
               <div class="kv"><div class="k">Model Checkpoint</div><div class="v" id="mModel">deepfake_resnet50_best.pt</div></div>
             </div>
           </div>
         </div>
 
+        <!-- 6. Raw Output JSON -->
         <div class="sub">
           <div class="sub-h"><h4>Raw output</h4></div>
           <div class="sub-b"><pre class="json" id="json"></pre></div>
@@ -1000,11 +1066,14 @@ async function runPipeline(){
     fake_prob: apiResult.fake_prob,
     real_prob: apiResult.real_prob,
     threshold: apiResult.threshold,
+    raw_logit: apiResult.raw_logit,
+    laplacian_var: apiResult.laplacian_var,
     face_detected: apiResult.face_detected,
     bbox: apiResult.bbox,
     img_size: apiResult.img_size,
     checkpoint: apiResult.checkpoint,
     elapsed_s: apiResult.elapsed_s,
+    explanation: apiResult.explanation,
     seed: Math.random()
   };
   lastResult = out;
@@ -1012,7 +1081,6 @@ async function runPipeline(){
   paintVerdict(out);
   resultEl.classList.add('on');
   
-  // Only scroll on small mobile screens
   if(window.innerWidth <= 980){
     resultEl.scrollIntoView({ behavior:'smooth', block:'start' });
   }
@@ -1033,18 +1101,50 @@ async function runPipelineSpecimen(steps){
   }
   stage.classList.remove('busy');
   const fakeProb = isFake ? 0.9998 : 0.0002;
+  const logit = isFake ? 8.52 : -8.51;
   const out = {
     label: isFake ? 'FAKE' : 'REAL',
     conf: isFake ? fakeProb : (1 - fakeProb),
     fake_prob: fakeProb,
     real_prob: 1 - fakeProb,
     threshold: 0.50,
+    raw_logit: logit,
+    laplacian_var: isFake ? 142.5 : 38.2,
     face_detected: true,
     bbox: [180, 80, 420, 460],
     img_size: [600, 600],
     checkpoint: 'deepfake_resnet50_best.pt (Specimen)',
     elapsed_s: 0.12,
-    seed: isFake ? 0.98 : 0.12
+    seed: isFake ? 0.98 : 0.12,
+    explanation: {
+      summary: isFake ? 
+        'Spesimen B memiliki artefak sintesis frekuensi tinggi dan distorsi kisi periodic yang selaras dengan profil generator StyleGAN.' :
+        'Spesimen A memiliki tekstur dan gradien warna biologis yang halus dan selaras dengan karakteristik foto asli FFHQ.',
+      decision_flow: [
+        {"step": "1. Face Detection", "detail": "Wajah spesimen diposisikan di pusat kanvas 600×600 px"},
+        {"step": "2. Preprocessing", "detail": "Resize ke 224×224 px dan normalisasi ImageNet mean/std"},
+        {"step": "3. Feature Extraction", "detail": "ResNet50 backbone mengekstrak 2048 representasi spasial"},
+        {"step": "4. Classifier Head & Logit", "detail": `Nilai logit mentah: z = ${logit > 0 ? '+' : ''}${logit.toFixed(2)}`},
+        {"step": "5. Sigmoid Probability", "detail": `σ(z) = ${(fakeProb*100).toFixed(2)}% fake probability`},
+        {"step": "6. Ambang Batas", "detail": `Threshold 0.50 → Diputuskan ${isFake ? 'FAKE' : 'REAL'}`}
+      ],
+      factors: [
+        {
+          "name": "ResNet50 Logit Activation",
+          "status": isFake ? "Anomalous (Positive)" : "Natural (Negative)",
+          "status_type": isFake ? "bad" : "ok",
+          "value": `z = ${logit > 0 ? '+' : ''}${logit.toFixed(2)}`,
+          "desc": isFake ? "Nilai logit positif kuat menandakan aktivasi fitur sintetis StyleGAN." : "Nilai logit negatif kuat menandakan aktivasi fitur foto alami."
+        },
+        {
+          "name": "Micro-Texture & Sensor Noise",
+          "status": isFake ? "Periodic Lattice" : "Natural Smoothness",
+          "status_type": isFake ? "bad" : "ok",
+          "value": `Laplacian Var: ${isFake ? '142.5' : '38.2'}`,
+          "desc": isFake ? "Artefak noise buatan terdeteksi pada area piksel frekuensi tinggi." : "Tidak ada artefak dekonvolusi buatan terdeteksi."
+        }
+      ]
+    }
   };
   lastResult = out;
   pipeEl.classList.remove('on');
@@ -1085,7 +1185,6 @@ function paintVerdict(out){
     bbox.style.height = `${((by2 - by1) / ih * 100).toFixed(2)}%`;
     bbox.classList.add('on');
   } else {
-    // Whole image if no isolated face detected
     bbox.style.left = '4%';
     bbox.style.top = '4%';
     bbox.style.width = '92%';
@@ -1093,7 +1192,6 @@ function paintVerdict(out){
     bbox.classList.add('on');
   }
   
-  // Tag showing label and actual confidence (e.g. REAL 100.0%, FAKE 99.8%)
   const confText = (acc * 100).toFixed(1) + '%';
   bboxTag.textContent = `${out.label} ${confText}`;
   bbox.classList.toggle('real', !isFake);
@@ -1108,7 +1206,45 @@ function paintVerdict(out){
     countTo($('#ringVal'), acc);
   });
 
-  // Visual signals (focused on StyleGAN artefacts)
+  // ── Render Dedicated Forensic Explanation Section ────────────────────────
+  if(out.explanation){
+    // Summary
+    $('#analysisSummaryText').textContent = out.explanation.summary || '—';
+    $('#analysisBadge').textContent = isFake ? 'MANIPULATION SIGNATURE' : 'AUTHENTIC SIGNATURE';
+    $('#analysisBadge').style.color = isFake ? 'var(--fake)' : 'var(--real)';
+
+    // Decision Flow (Dapatnya dari mana)
+    const flowContainer = $('#analysisFlowSteps');
+    flowContainer.innerHTML = '';
+    if(out.explanation.decision_flow && out.explanation.decision_flow.length){
+      out.explanation.decision_flow.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'flow-step-item';
+        div.innerHTML = `<span class="flow-step-num">${esc(item.step)}</span><span class="flow-step-desc">${esc(item.detail)}</span>`;
+        flowContainer.appendChild(div);
+      });
+    }
+
+    // Evaluated Factors
+    const factorsContainer = $('#analysisFactorsGrid');
+    factorsContainer.innerHTML = '';
+    if(out.explanation.factors && out.explanation.factors.length){
+      out.explanation.factors.forEach(fac => {
+        const div = document.createElement('div');
+        div.className = 'factor-card';
+        div.innerHTML = `
+          <div class="factor-header">
+            <span class="factor-name">${esc(fac.name)} <span style="font-family:var(--mono);font-size:11px;color:var(--dim)">(${esc(fac.value)})</span></span>
+            <span class="factor-status ${fac.status_type === 'bad' ? 'bad' : 'ok'}">${esc(fac.status)}</span>
+          </div>
+          <p class="factor-desc">${esc(fac.desc)}</p>
+        `;
+        factorsContainer.appendChild(div);
+      });
+    }
+  }
+
+  // Visual signals
   const S = T();
   const keys = ['sigPupil', 'sigBlend', 'sigBg', 'sigEdge', 'sigGrid', 'sigNoise'];
   sigsEl.innerHTML = '';
@@ -1126,7 +1262,7 @@ function paintVerdict(out){
 
   // Metric summary
   $('#mDomain').textContent = 'StyleGAN vs FFHQ';
-  $('#mInput').textContent = '224 × 224 RGB';
+  $('#mRawLogit').textContent = (out.raw_logit !== undefined) ? (out.raw_logit > 0 ? '+' : '') + out.raw_logit.toFixed(4) : '—';
   $('#mMargin').textContent = `0.50 (diff: ${(Math.abs(fShare - 0.5) * 100).toFixed(1)}%)`;
   $('#mModel').textContent = out.checkpoint || 'deepfake_resnet50_best.pt';
 
@@ -1138,13 +1274,16 @@ function paintVerdict(out){
     fake_probability: +out.fake_prob.toFixed(4),
     real_probability: +out.real_prob.toFixed(4),
     decision_threshold: out.threshold || 0.50,
+    raw_linear_logit_z: out.raw_logit !== undefined ? out.raw_logit : null,
+    laplacian_texture_variance: out.laplacian_var !== undefined ? out.laplacian_var : null,
     face_detected_by_mtcnn: out.face_detected !== undefined ? out.face_detected : true,
     face_bbox_coordinates: out.bbox || null,
     target_architecture: 'ResNet50 Binary Classifier',
     weights_checkpoint: out.checkpoint || 'deepfake_resnet50_best.pt',
     input_resolution: '3 × 224 × 224',
     training_dataset: '140k Real & StyleGAN Faces (99.98% val acc)',
-    elapsed_seconds: out.elapsed_s || 0.1
+    elapsed_seconds: out.elapsed_s || 0.1,
+    forensic_explanation: out.explanation || null
   };
   jsonEl.innerHTML = JSON.stringify(payload, null, 2)
     .replace(/&/g,'&amp;').replace(/</g,'&lt;')
