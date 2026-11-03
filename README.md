@@ -1,8 +1,31 @@
-# 🧠 AI-Powered Deepfake Detection (ResNet50 Baseline & Framework)
+# 🧠 AI-Powered Deepfake Detection (Dual-Engine Forensic Framework)
 
-This repository contains the PyTorch implementation of the **Deepfake Detection System** outlined in the project proposal (*"Image Forensics Real vs Fake Image (DeepFake) Classification based on Convolutional Neural Network"*).
+This repository contains the PyTorch implementation of the **Dual-Engine Deepfake Forensic Detection System** (Group 2, Computer Vision):
+- **Filter 1 (Biometric Gatekeeper):** MTCNN human face verification (rejects non-human/anime/cartoon).
+- **Engine 1 (StyleGAN Specialist):** ResNet50 trained on 140k faces (99.98% Accuracy on StyleGAN v1/v2).
+- **Engine 2 (FaceSwap Specialist):** ResNet50 trained on multi-domain face manipulations (92.88% Accuracy).
 
-The system performs binary forensics classification (**Real = 0 vs. Fake = 1**) on both still images and short videos (Reels/TikTok/MP4) using an ImageNet-pretrained **ResNet50** baseline and a 20-frame facial majority-voting aggregation engine.
+---
+
+## 🚀 Quickstart: Cara Menjalankan Web App
+
+Setelah melakukan `git pull` pada branch `dual-engine-display`:
+
+### Opsi 1: Windows (Paling Mudah)
+Cukup **double-click** file:
+```text
+run_web.bat
+```
+*(atau buka terminal/CMD dan ketik `python run.py`)*
+
+### Opsi 2: Linux / macOS
+Jalankan di terminal:
+```bash
+./run_web.sh
+```
+*(atau `python3 run.py`)*
+
+> 💡 Script akan otomatis memverifikasi kelengkapan bobot model, menginstall library yang diperlukan, menyalakan backend FastAPI, dan membuka antarmuka web di browser Anda (**`http://127.0.0.1:7861`**).
 
 ---
 

@@ -29,12 +29,14 @@ wheels/
 */.ipynb_checkpoints/*
 
 # PyTorch / Model Checkpoints
-*.pt
 *.pth
 *.bin
 *.h5
+*.pt
 checkpoints/
-weights/
+weights/*
+!weights/deepfake_resnet50_best.pt
+!weights/deepfake_resnet50_multidomain_best.pt
 
 # Datasets & Local Media
 data/
