@@ -5,8 +5,8 @@
 <script>(function(){try{var t=localStorage.getItem('tf-theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TRUSTORFAKE — Dual-Engine Deepfake Forensic Detector | Group 2</title>
-<meta name="description" content="Dual-Engine ResNet50 Deepfake Forensic Detector (StyleGAN Specialist + FaceSwap Specialist) — Group 2, Computer Vision.">
+<title>TRUSTORFAKE — Triple-Engine Deepfake Forensic Detector | Group 2</title>
+<meta name="description" content="Triple-Engine Deepfake Forensic Detector (StyleGAN + FaceSwap + Face2Face Specialist) — Group 2, Computer Vision.">
 <link rel="preconnect" href="https://fonts.googleapis.com/">
 <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -564,24 +564,29 @@ h1 em{font-style:normal;color:#2E7FFE;}
 .dual-engine-grid::-webkit-scrollbar-thumb{background:rgba(18,38,80,.18);border-radius:99px}
 [data-theme="dark"] .dual-engine-grid::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14)}
 .engine-card{
-  flex:1 1 0;min-width:296px;scroll-snap-align:start;padding:14px 15px;border-radius:12px;border:1px solid var(--line);background:#F8FAFD;
+  flex:1 1 0;min-width:250px;scroll-snap-align:start;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#F8FAFD;
   transition:all .25s var(--ease);display:flex;flex-direction:column;gap:10px;
+  overflow:hidden;box-sizing:border-box;
 }
 .engine-card-header{
-  display:flex;align-items:flex-start;justify-content:space-between;gap:8px;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:6px;width:100%;min-width:0;
 }
 .engine-title-wrap{
-  display:flex;align-items:center;gap:8px;
+  display:flex;align-items:flex-start;gap:7px;min-width:0;flex:1 1 auto;
 }
-.engine-icon{font-size:18px;line-height:1;}
-.engine-icon svg{width:18px;height:18px;display:block;color:var(--blue);}
+.engine-title-wrap > div{
+  min-width:0;flex:1 1 auto;
+}
+.engine-icon{font-size:16px;line-height:1.2;flex-shrink:0;margin-top:1px;}
+.engine-icon svg{width:16px;height:16px;display:block;color:var(--blue);}
 .sub-h h4 svg{width:16px;height:16px;color:var(--blue);vertical-align:-3px;margin-right:2px;}
 .analysis-card-title svg{width:14px;height:14px;color:var(--blue);flex:none;}
-.engine-name{font-family:var(--sans);font-size:12.5px;font-weight:700;color:var(--text);letter-spacing:-.01em;}
-.engine-sub{font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:2px;}
+.engine-name{font-family:var(--sans);font-size:12px;font-weight:700;color:var(--text);letter-spacing:-.01em;line-height:1.25;word-break:normal;}
+.engine-sub{font-family:var(--mono);font-size:9.5px;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .engine-pill{
-  font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;
-  white-space:nowrap;letter-spacing:.02em;text-transform:uppercase;
+  font-family:var(--mono);font-size:9px;font-weight:700;padding:2.5px 6.5px;border-radius:6px;
+  white-space:nowrap;letter-spacing:.01em;text-transform:uppercase;
+  flex-shrink:0;margin-left:auto;align-self:flex-start;
 }
 .engine-pill.bad{background:rgba(230,58,78,.14);color:var(--fake);}
 .engine-pill.ok{background:rgba(14,159,115,.14);color:var(--real);}
@@ -840,14 +845,15 @@ footer{border-top:1px solid var(--line);margin-top:clamp(30px,5vw,60px);padding:
   <section class="hero">
     <h1>
       <span>Detect</span> <em>Deepfakes</em><br>
-      <span class="thin">with Dual Forensic Engines.</span>
+      <span class="thin">with Triple Forensic Engines.</span>
     </h1>
-    <p>Upload a face portrait or press <b>Ctrl + V</b> to paste from clipboard. Verified through Filter 1 (Human Biometric Gatekeeper) + Engine 1 (StyleGAN Specialist) + Engine 2 (FaceSwap Specialist).</p>
+    <p>Upload a face portrait or press <b>Ctrl + V</b> to paste from clipboard. Verified through Filter 1 (Human Biometric Gatekeeper) + Engine 1 (StyleGAN Specialist) + Engine 2 (FaceSwap Specialist) + Engine 3 (Face2Face Specialist).</p>
     <div class="facts">
       <span class="fact"><i></i>Filter 1: MTCNN Gatekeeper</span>
       <span class="fact"><i></i>Engine 1: StyleGAN (99.98% Acc)</span>
       <span class="fact"><i></i>Engine 2: FaceSwap (92.88% Acc)</span>
-      <span class="fact"><i></i>ResNet50 Dual-Backbone</span>
+      <span class="fact"><i></i>Engine 3: Face2Face (84.80% Acc)</span>
+      <span class="fact"><i></i>Multi-Architecture Backbones</span>
       <span class="fact"><i></i>Clipboard Paste (Ctrl+V)</span>
     </div>
   </section>
@@ -910,13 +916,13 @@ footer{border-top:1px solid var(--line);margin-top:clamp(30px,5vw,60px);padding:
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="3.5"></circle></svg>
         </div>
         <h3>Waiting for image</h3>
-        <p>Drop a face photo on the left, browse, or press <b>Ctrl + V</b> to run verification through Dual Forensic Engines.</p>
+        <p>Drop a face photo on the left, browse, or press <b>Ctrl + V</b> to run verification through Triple Forensic Engines.</p>
       </div>
 
       <div class="pipe" id="pipe" aria-live="polite">
         <div class="steps" id="steps"></div>
         <div class="bar-track"><div class="bar-fill" id="pipeFill"></div></div>
-        <p class="mini" style="margin-top:12px">Gatekeeper Verification → Engine 1 (StyleGAN) → Engine 2 (FaceSwap) → Aggregation.</p>
+        <p class="mini" style="margin-top:12px">Gatekeeper Verification → Engine 1 (StyleGAN) → Engine 2 (FaceSwap) → Engine 3 (Face2Face) → Aggregation.</p>
       </div>
 
       <div class="result" id="result" aria-live="polite">
@@ -1009,6 +1015,31 @@ footer{border-top:1px solid var(--line);margin-top:clamp(30px,5vw,60px);padding:
                   <span>Target: FaceSwap / Blending</span>
                 </div>
               </div>
+
+              <!-- Engine 3 Card -->
+              <div class="engine-card" id="engineCard3">
+                <div class="engine-card-header">
+                  <div class="engine-title-wrap">
+                    <span class="engine-icon">🎬</span>
+                    <div>
+                      <div class="engine-name">Engine 3: Face2Face Specialist</div>
+                      <div class="engine-sub">mobilenetv2_f2f_best.pth · 84.80% Acc</div>
+                    </div>
+                  </div>
+                  <span class="engine-pill ok" id="eng3Pill">CLEAN</span>
+                </div>
+                <div class="engine-bar-wrap">
+                  <div class="engine-bar-labels">
+                    <span>Fake Probability</span>
+                    <b id="eng3Val">0.0%</b>
+                  </div>
+                  <div class="engine-bar-track"><div class="engine-bar-fill ok" id="eng3Fill" style="width:0%"></div></div>
+                </div>
+                <div class="engine-footer-meta">
+                  <span>Logit (z₃): <b id="eng3Logit">—</b></span>
+                  <span>Target: Face2Face Reenactment</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1065,7 +1096,8 @@ footer{border-top:1px solid var(--line);margin-top:clamp(30px,5vw,60px);padding:
               <div class="kv"><div class="k">Gatekeeper Status</div><div class="v" id="mGatekeeper">Passed (MTCNN)</div></div>
               <div class="kv"><div class="k">Engine 1 Logit (z₁)</div><div class="v" id="mLogit1">—</div></div>
               <div class="kv"><div class="k">Engine 2 Logit (z₂)</div><div class="v" id="mLogit2">—</div></div>
-              <div class="kv"><div class="k">Decision Threshold</div><div class="v" id="mMargin">0.50 (Sigmoid)</div></div>
+              <div class="kv"><div class="k">Engine 3 Logit (z₃)</div><div class="v" id="mLogit3">—</div></div>
+              <div class="kv"><div class="k">Decision Threshold</div><div class="v" id="mMargin">0.50 (Sigmoid / Softmax)</div></div>
               <div class="kv"><div class="k">Input Tensor</div><div class="v" id="mInput">224 × 224 RGB</div></div>
               <div class="kv"><div class="k">Inference Latency</div><div class="v" id="mLatency">—</div></div>
             </div>
@@ -1091,6 +1123,10 @@ footer{border-top:1px solid var(--line);margin-top:clamp(30px,5vw,60px);padding:
       <h3>Engine 2: FaceSwap Specialist</h3>
       <p>Model Multi-Domain dilatih untuk mendeteksi manipulasi penukaran wajah (*face swapping*). Berfokus mencari batas potongan wajah (*boundary seams*) dan ketidakcocokan tekstur donor wajah vs badan asli.</p>
     </div>
+    <div class="card">
+      <h3>Engine 3: Face2Face Specialist</h3>
+      <p>Model MobileNetV2 fine-tuned khusus untuk mendeteksi manipulasi reenactment ekspresi wajah (Face2Face). Berfokus pada deformasi mikro mesh 3D di area mimik dan artefak sintesis rongga mulut/bibir.</p>
+    </div>
     <div class="card" id="team">
       <h3>Academic Research · Group 2</h3>
       <p>Computer Vision & Deep Learning. Merancang sistem deteksi forensik modular multi-engine untuk portrait imagery.</p>
@@ -1106,9 +1142,9 @@ footer{border-top:1px solid var(--line);margin-top:clamp(30px,5vw,60px);padding:
 
 <footer>
   <div class="wrap foot">
-    <span class="names">TRUSTORFAKE · GROUP 2 · DUAL FORENSIC ENGINES</span>
+    <span class="names">TRUSTORFAKE · GROUP 2 · TRIPLE FORENSIC ENGINES</span>
     <span class="spacer"></span>
-    <span class="names">ENGINES: <b>deepfake_resnet50_best.pt</b> & <b>multidomain_best.pt</b></span>
+    <span class="names">ENGINES: <b>deepfake_resnet50_best.pt</b>, <b>multidomain_best.pt</b> & <b>deepfake_mobilenetv2_face2face_best.pth</b></span>
   </div>
 </footer>
 
@@ -1189,14 +1225,17 @@ const STR = {
     s2: 'Face alignment & 224×224 px crop',
     s3: 'Engine 1 Forward Pass (StyleGAN Specialist)',
     s4: 'Engine 2 Forward Pass (FaceSwap Specialist)',
-    s5: 'Cross-Engine forensic correlation',
-    s6: 'Intelligent decision aggregation'
+    s5: 'Engine 3 Forward Pass (Face2Face Specialist)',
+    s6: 'Cross-Engine forensic correlation',
+    s7: 'Intelligent decision aggregation'
   },
   sigPupil: 'Pupil reflection asymmetry',
   sigBlend: 'FaceSwap boundary blending seam',
   sigBg: 'Background texture distortion',
   sigGrid: 'High-frequency GAN grid artifacts',
   sigNoise: 'Synthetic texture smoothness',
+  sigMesh: 'Face2Face 3D mesh deformation',
+  sigOral: 'Oral cavity & lip-sync reenactment',
   sigNone: 'No notable synthetic anomalies detected.'
 };
 const T = () => STR;
@@ -1385,7 +1424,7 @@ runBtn.addEventListener('click', async () => {
   stage.classList.add('busy');
   hideBBox();
 
-  const stepKeys = ['s1','s2','s3','s4','s5','s6'];
+  const stepKeys = ['s1','s2','s3','s4','s5','s6','s7'];
   stepsEl.innerHTML = stepKeys.map((k,i) => `
     <div class="step" id="st_${k}">
       <span class="tick">${i+1}</span>
@@ -1408,12 +1447,12 @@ runBtn.addEventListener('click', async () => {
   };
 
   mark('s1', 'act');
-  pipeFill.style.width = '15%';
-  await wait(140);
+  pipeFill.style.width = '12%';
+  await wait(120);
   mark('s1', 'done', '32ms');
 
   mark('s2', 'act');
-  pipeFill.style.width = '35%';
+  pipeFill.style.width = '28%';
 
   // Prepare FormData for Backend API
   const fd = new FormData();
@@ -1430,27 +1469,32 @@ runBtn.addEventListener('click', async () => {
     toast('API connection error: ' + err.message, 'bad');
   }
 
-  await wait(120);
+  await wait(100);
   mark('s2', 'done', '18ms');
   mark('s3', 'act');
-  pipeFill.style.width = '55%';
-  await wait(140);
+  pipeFill.style.width = '45%';
+  await wait(120);
   mark('s3', 'done', '45ms');
 
   mark('s4', 'act');
-  pipeFill.style.width = '75%';
-  await wait(130);
+  pipeFill.style.width = '62%';
+  await wait(120);
   mark('s4', 'done', '42ms');
 
   mark('s5', 'act');
-  pipeFill.style.width = '90%';
-  await wait(100);
-  mark('s5', 'done', '12ms');
+  pipeFill.style.width = '78%';
+  await wait(110);
+  mark('s5', 'done', '35ms');
 
   mark('s6', 'act');
+  pipeFill.style.width = '90%';
+  await wait(90);
+  mark('s6', 'done', '12ms');
+
+  mark('s7', 'act');
   pipeFill.style.width = '100%';
-  await wait(80);
-  mark('s6', 'done', '4ms');
+  await wait(70);
+  mark('s7', 'done', '4ms');
 
   stage.classList.remove('busy');
   pipeEl.classList.remove('on');
@@ -1484,9 +1528,14 @@ function paintVerdict(out){
     $('#eng2Pill').textContent = 'BYPASSED'; $('#eng2Pill').className = 'engine-pill';
     $('#eng2Logit').textContent = '—';
 
+    $('#eng3Val').textContent = '—'; $('#eng3Fill').style.width = '0%';
+    $('#eng3Pill').textContent = 'BYPASSED'; $('#eng3Pill').className = 'engine-pill';
+    $('#eng3Logit').textContent = '—';
+
     $('#mGatekeeper').textContent = 'REJECTED (Non-Human)';
     $('#mLogit1').textContent = '—';
     $('#mLogit2').textContent = '—';
+    $('#mLogit3').textContent = '—';
     $('#mLatency').textContent = (out.elapsed_s ? `${out.elapsed_s}s` : '0.04s');
 
     $('#analysisSummaryText').textContent = out.explanation?.summary || 'Gambar ditolak oleh Filter 1 Gatekeeper.';
@@ -1526,9 +1575,10 @@ function paintVerdict(out){
   $('#barR').style.width = (pReal * 100).toFixed(1) + '%';
   $('#valR').textContent = (pReal * 100).toFixed(1) + '%';
 
-  // ── Populate Dual Engine Specialist Cards ──────────────────────────────
+  // ── Populate Triple Engine Specialist Cards ────────────────────────────
   const e1 = out.engine1 || {};
   const e2 = out.engine2 || {};
+  const e3 = out.engine3 || {};
 
   // Engine 1 (StyleGAN)
   const e1Prob = e1.fake_prob || 0.0;
@@ -1550,6 +1600,16 @@ function paintVerdict(out){
   $('#eng2Pill').className = 'engine-pill ' + (e2Flag ? 'bad' : 'ok');
   $('#eng2Logit').textContent = (e2.raw_logit !== undefined) ? `${e2.raw_logit > 0 ? '+' : ''}${e2.raw_logit.toFixed(2)}` : '—';
 
+  // Engine 3 (Face2Face)
+  const e3Prob = e3.fake_prob || 0.0;
+  const e3Flag = e3.flagged;
+  $('#eng3Val').textContent = (e3Prob * 100).toFixed(1) + '%';
+  $('#eng3Fill').style.width = (e3Prob * 100).toFixed(1) + '%';
+  $('#eng3Fill').className = 'engine-bar-fill ' + (e3Flag ? 'bad' : 'ok');
+  $('#eng3Pill').textContent = e3Flag ? 'FACE2FACE FOUND' : 'CLEAN';
+  $('#eng3Pill').className = 'engine-pill ' + (e3Flag ? 'bad' : 'ok');
+  $('#eng3Logit').textContent = (e3.raw_logit !== undefined) ? `${e3.raw_logit > 0 ? '+' : ''}${e3.raw_logit.toFixed(2)}` : '—';
+
   // ── Populate Explainability Section ────────────────────────────────────
   const exp = out.explanation || {};
   $('#analysisSummaryText').textContent = exp.summary || (isFake ? 'Synthetic artefacts detected.' : 'Verified authentic.') || '';
@@ -1561,11 +1621,12 @@ function paintVerdict(out){
   const signals = [];
   if(e1Flag) signals.push(T().sigGrid, T().sigPupil);
   if(e2Flag) signals.push(T().sigBlend, T().sigNoise);
-  if(!e1Flag && !e2Flag) signals.push(T().sigNone);
+  if(e3Flag) signals.push(T().sigMesh, T().sigOral);
+  if(!e1Flag && !e2Flag && !e3Flag) signals.push(T().sigNone);
   signals.forEach(sig => {
     const s = document.createElement('span');
     s.className = 'sig hot';
-    s.innerHTML = `<i class="mk">${(e1Flag || e2Flag) ? '!' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="width:9px;height:9px"><path d="M20 6 9 17l-5-5"/></svg>'}</i><span>${sig}</span>`;
+    s.innerHTML = `<i class="mk">${(e1Flag || e2Flag || e3Flag) ? '!' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="width:9px;height:9px"><path d="M20 6 9 17l-5-5"/></svg>'}</i><span>${sig}</span>`;
     sigsEl.appendChild(s);
   });
 
@@ -1573,7 +1634,8 @@ function paintVerdict(out){
   $('#mGatekeeper').textContent = `Passed (${((out.gatekeeper?.confidence || 1)*100).toFixed(1)}%)`;
   $('#mLogit1').textContent = (e1.raw_logit !== undefined) ? `${e1.raw_logit > 0 ? '+' : ''}${e1.raw_logit.toFixed(2)}` : '—';
   $('#mLogit2').textContent = (e2.raw_logit !== undefined) ? `${e2.raw_logit > 0 ? '+' : ''}${e2.raw_logit.toFixed(2)}` : '—';
-  $('#mMargin').textContent = `0.50 (Dual Sigmoid)`;
+  $('#mLogit3').textContent = (e3.raw_logit !== undefined) ? `${e3.raw_logit > 0 ? '+' : ''}${e3.raw_logit.toFixed(2)}` : '—';
+  $('#mMargin').textContent = `0.50 (Sigmoid / Softmax)`;
   $('#mInput').textContent = '224 × 224 RGB';
   $('#mLatency').textContent = (out.elapsed_s ? `${out.elapsed_s}s` : '0.082s');
 
