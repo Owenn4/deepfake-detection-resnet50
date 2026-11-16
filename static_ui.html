@@ -135,6 +135,17 @@
       transition: opacity .35s var(--ease);
     }
 
+    .bars-bg .bar {
+      flex: 1 0 calc(100% / 15);
+      max-width: calc(100% / 15);
+      height: 100%;
+      background: linear-gradient(to top, rgba(46, 127, 255, .9), rgba(46, 127, 255, .28) 62%, rgba(46, 127, 255, .05) 82%, transparent);
+      transform-origin: bottom;
+      outline: 1px solid rgba(0, 0, 0, 0);
+      box-sizing: border-box;
+      animation: pulseBar 2s ease-in-out infinite alternate;
+    }
+
     /* Interactive Walkthrough Overlay */
     .tour-overlay {
       position: fixed;
@@ -2375,8 +2386,8 @@
 
     /* Team section (clearly separated from How It Works) */
     .team-section {
-      margin-top: clamp(72px, 10vw, 120px);
-      padding-top: clamp(44px, 6vw, 72px);
+      margin-top: clamp(32px, 4vw, 48px);
+      padding-top: clamp(32px, 4vw, 48px);
       padding-bottom: clamp(80px, 16vh, 180px);
       border-top: 1px solid var(--line);
     }
@@ -2408,17 +2419,39 @@
     }
 
     .team-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
       flex: none;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 15px;
+      position: relative;
+      overflow: hidden;
       color: var(--blue);
-      background: rgba(46, 127, 255, .1);
+      background: linear-gradient(145deg, rgba(122, 175, 255, .28), rgba(46, 127, 255, .08));
       border: 1px solid rgba(46, 127, 255, .22);
+    }
+
+    .team-avatar::before {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      top: 9px;
+      left: 16px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: .8;
+    }
+
+    .team-avatar::after {
+      content: '';
+      position: absolute;
+      width: 28px;
+      height: 20px;
+      left: 9px;
+      bottom: -2px;
+      border-radius: 50% 50% 0 0;
+      background: currentColor;
+      opacity: .8;
     }
 
     [data-theme="dark"] .team-avatar {
@@ -3088,15 +3121,6 @@
             </div>
           </div>
 
-          <!-- 7. Raw JSON Response -->
-          <div class="sub">
-            <div class="sub-h">
-              <h4>Raw inference JSON</h4>
-            </div>
-            <div class="sub-b">
-              <pre class="json" id="json">// Run an analysis to see backend response</pre>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -3139,28 +3163,28 @@
       </div>
       <div class="team-grid">
         <div class="team-card">
-          <div class="team-avatar">A</div>
+          <div class="team-avatar" aria-hidden="true"></div>
           <div>
             <p class="team-name">Andrew</p>
             <p class="team-role">Group 2 · Researcher</p>
           </div>
         </div>
         <div class="team-card">
-          <div class="team-avatar">B</div>
+          <div class="team-avatar" aria-hidden="true"></div>
           <div>
             <p class="team-name">Brandon</p>
             <p class="team-role">Group 2 · Researcher</p>
           </div>
         </div>
         <div class="team-card">
-          <div class="team-avatar">O</div>
+          <div class="team-avatar" aria-hidden="true"></div>
           <div>
             <p class="team-name">Owen</p>
             <p class="team-role">Group 2 · Researcher</p>
           </div>
         </div>
         <div class="team-card">
-          <div class="team-avatar">G</div>
+          <div class="team-avatar" aria-hidden="true"></div>
           <div>
             <p class="team-name">Gaddiel</p>
             <p class="team-role">Group 2 · Researcher</p>
@@ -3282,7 +3306,7 @@
       const runBtn = $('#run'), resetBtn = $('#reset');
       const idleEl = $('#idle'), pipeEl = $('#pipe'), stepsEl = $('#steps'), pipeFill = $('#pipeFill');
       const resultEl = $('#result'), verdict = $('#verdict');
-      const sigsEl = $('#sigs'), jsonEl = $('#json');
+      const sigsEl = $('#sigs');
       const bbox = $('#bbox'), bboxTag = $('#bboxTag');
       function hideBBox() { if (bbox) bbox.classList.remove('on', 'real'); }
 
@@ -3573,7 +3597,6 @@
           renderFlow(out.explanation?.decision_flow);
           renderFactors(out.explanation?.factors);
 
-          jsonEl.textContent = JSON.stringify(out, null, 2);
           hideBBox();
           toast('Gambar ditolak: Bukan foto wajah manusia asli (kartun/anime/objek non-wajah).', 'bad');
           return;
@@ -3671,7 +3694,6 @@
         $('#mLatency').textContent = (out.elapsed_s ? `${out.elapsed_s}s` : '0.082s');
 
         // JSON viewer
-        jsonEl.textContent = JSON.stringify(out, null, 2);
 
         // Bounding box
         drawBBox(out.bbox, out.img_size, !isFake, out.confidence);
