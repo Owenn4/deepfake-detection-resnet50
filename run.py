@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-run.py — One-Click Runner for TRUSTORFAKE Dual-Engine Forensic Detector.
+run.py — One-Click Runner for TRUSTORFAKE Triple-Engine Forensic Detector.
 Automatically checks dependencies, verifies weights, and launches the web application.
 """
 import os
@@ -13,10 +13,11 @@ ROOT = Path(__file__).resolve().parent
 
 BANNER = r"""
 ======================================================================
-  TRUSTORFAKE — Dual-Engine Deepfake Forensic Detector (Group 2)
+  TRUSTORFAKE — Triple-Engine Deepfake Forensic Detector (Group 2)
   Filter 1: MTCNN Biometric Gatekeeper (Non-human rejection)
   Engine 1: StyleGAN Specialist (99.98% Accuracy)
   Engine 2: FaceSwap Specialist (92.88% Accuracy)
+  Engine 3: Face2Face Specialist (84.80% Accuracy)
 ======================================================================
 """
 
@@ -36,44 +37,48 @@ def check_dependencies():
     for import_name, pkg_name in REQUIRED_PACKAGES:
         try:
             __import__(import_name)
-        except ImportError:
+        except Exception:
             missing.append(pkg_name)
 
     if missing:
-        print(f"[!] Paket berikut belum terinstall: {', '.join(missing)}")
-        print("    Sedang menginstall dependencies dari requirements.txt...")
+        print(f"[!] Paket berikut belum terinstall atau memerlukan setup: {', '.join(missing)}")
+        print("    Sedang menginstall paket yang hilang...")
         import subprocess
-        req_file = ROOT / "requirements.txt"
-        if req_file.exists():
-            cmd = [sys.executable, "-m", "pip", "install", "-r", str(req_file)]
-        else:
-            cmd = [sys.executable, "-m", "pip", "install"] + missing
+        # Install only missing packages instead of full requirements.txt to avoid file lock on Windows cv2.pyd
+        cmd = [sys.executable, "-m", "pip", "install"] + missing
         res = subprocess.run(cmd)
         if res.returncode != 0:
-            print("[X] Gagal menginstall dependencies secara otomatis.")
-            print("    Silakan jalankan manual: pip install -r requirements.txt")
-            sys.exit(1)
-        print("[v] Semua dependencies berhasil terinstall!\n")
+            print("[!] Peringatan: Pemasangan otomatis tidak sempurna. Mencoba melanjutkan peluncuran server...")
+        else:
+            print("[v] Dependensi berhasil disiapkan!\n")
 
 def check_weights():
     w1 = ROOT / "weights" / "deepfake_resnet50_best.pt"
     w2 = ROOT / "weights" / "deepfake_resnet50_multidomain_best.pt"
+    w3 = ROOT / "weights" / "deepfake_mobilenetv2_face2face_best.pth"
 
     # Fallback check at root directory
     if not w1.exists() and (ROOT / "deepfake_resnet50_best.pt").exists():
         w1 = ROOT / "deepfake_resnet50_best.pt"
+    if not w2.exists() and (ROOT / "deepfake_resnet50_multidomain_best.pt").exists():
+        w2 = ROOT / "deepfake_resnet50_multidomain_best.pt"
+    if not w3.exists() and (ROOT / "deepfake_mobilenetv2_face2face_best.pth").exists():
+        w3 = ROOT / "deepfake_mobilenetv2_face2face_best.pth"
 
-    if not w1.exists() or not w2.exists():
+    if not w1.exists() or not w2.exists() or not w3.exists():
         print("[!] File bobot model belum lengkap di folder weights/:")
         if not w1.exists():
             print("    - Missing: weights/deepfake_resnet50_best.pt")
         if not w2.exists():
             print("    - Missing: weights/deepfake_resnet50_multidomain_best.pt")
-        print("\n    Pastikan Anda sudah menjalankan 'git pull' untuk mengunduh model.")
+        if not w3.exists():
+            print("    - Missing: weights/deepfake_mobilenetv2_face2face_best.pth")
+        print("\n    Pastikan file checkpoint telah ditaruh di folder weights/.")
         sys.exit(1)
 
     print(f"[v] Engine 1 Weight: {w1.name} ({w1.stat().st_size / (1024*1024):.1f} MB)")
     print(f"[v] Engine 2 Weight: {w2.name} ({w2.stat().st_size / (1024*1024):.1f} MB)")
+    print(f"[v] Engine 3 Weight: {w3.name} ({w3.stat().st_size / (1024*1024):.1f} MB)")
 
 def main():
     print(BANNER)

@@ -37,6 +37,7 @@ checkpoints/
 weights/*
 !weights/deepfake_resnet50_best.pt
 !weights/deepfake_resnet50_multidomain_best.pt
+!weights/deepfake_mobilenetv2_face2face_best.pth
 
 # Datasets & Local Media
 data/
@@ -51,4 +52,3 @@ samples/
 .idea/
 .DS_Store
 Thumbs.db
-.luna/

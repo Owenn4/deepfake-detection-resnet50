@@ -6,6 +6,10 @@ IF EXIST ".venv\Scripts\activate.bat" (
     call .venv\Scripts\activate.bat
 ) ELSE IF EXIST "venv\Scripts\activate.bat" (
     call venv\Scripts\activate.bat
+) ELSE IF EXIST "..\.venv\Scripts\activate.bat" (
+    call ..\.venv\Scripts\activate.bat
+) ELSE IF EXIST "C:\Users\USER\Music\Comvis\.venv\Scripts\activate.bat" (
+    call "C:\Users\USER\Music\Comvis\.venv\Scripts\activate.bat"
 )
 
 python run.py
