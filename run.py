@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-run.py — One-Click Runner for TRUSTORFAKE Triple-Engine Forensic Detector.
+run.py — One-Click Runner for DeepTrace Triple-Engine Forensic Detector.
 Automatically checks dependencies, verifies weights, and launches the web application.
 """
 import os
@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent
 
 BANNER = r"""
 ======================================================================
-  TRUSTORFAKE — Triple-Engine Deepfake Forensic Detector (Group 2)
+  DeepTrace — Triple-Engine Deepfake Forensic Detector (Group 2)
   Filter 1: MTCNN Biometric Gatekeeper (Non-human rejection)
   Engine 1: StyleGAN Specialist (99.98% Accuracy)
   Engine 2: FaceSwap Specialist (92.88% Accuracy)

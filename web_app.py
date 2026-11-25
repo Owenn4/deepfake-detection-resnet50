@@ -1,5 +1,5 @@
 """
-web_app.py — FastAPI backend for TRUSTORFAKE with Triple Forensic Engines:
+web_app.py — FastAPI backend for DeepTrace with Triple Forensic Engines:
 - Filter 1 (Gatekeeper): Strict MTCNN Human Biometric Gate (rejects anime, non-human, cartoon)
 - Engine 1: StyleGAN Specialist (deepfake_resnet50_best.pt, 99.98% val acc on 140k StyleGAN faces)
 - Engine 2: FaceSwap & Manipulation Specialist (deepfake_resnet50_multidomain_best.pt, 92.88% val acc)
@@ -128,7 +128,7 @@ except Exception:
 THRESHOLD = 0.50
 
 # ── FastAPI app ──────────────────────────────────────────────────────────────
-app = FastAPI(title="TRUSTORFAKE Triple-Engine Forensic API")
+app = FastAPI(title="DeepTrace Triple-Engine Forensic API")
 
 app.add_middleware(
     CORSMiddleware,
@@ -166,7 +166,7 @@ async def predict_image(file: UploadFile = File(...)):
         return JSONResponse({
             "status":        "REJECTED_NON_HUMAN",
             "label":         "REJECTED",
-            "verdict_title": "BUKAN WAJAH MANUSIA ASLI",
+            "verdict_title": "NOT A REAL HUMAN FACE",
             "verdict_badge": "NON-HUMAN IMAGE REJECTED",
             "confidence":    0.0,
             "fake_prob":     0.0,
@@ -176,20 +176,20 @@ async def predict_image(file: UploadFile = File(...)):
             "img_size":      img_size,
             "gatekeeper": {
                 "status":     "REJECTED",
-                "message":    "Tidak terdeteksi wajah manusia biologis nyata. Sistem menolak gambar berupa ilustrasi kartun, anime, hewan, atau objek non-wajah.",
+                "message":    "No real biological human face detected. The system rejects cartoons, anime, illustrations, animals, or non-face objects.",
                 "confidence": round(face_conf, 4)
             },
             "elapsed_s": elapsed,
             "explanation": {
-                "summary": "Gambar ditolak pada Filter 1 (Human Biometric Gatekeeper) karena tidak ditemukan fitur wajah manusia biologis nyata dengan tingkat keyakinan yang memadai.",
+                "summary": "The image was rejected at Filter 1 (Human Biometric Gatekeeper) because no real biological human facial features were found with sufficient confidence.",
                 "decision_flow": [
-                    {"step": "1. Gatekeeper Face Verification", "detail": f"MTCNN memeriksa citra: Tidak terdeteksi wajah manusia (Confidence: {face_conf*100:.1f}%)"},
-                    {"step": "2. Preprocessing & Normalisasi", "detail": "Dibatalkan karena citra berada di luar domain potret manusia"},
-                    {"step": "3. Engine 1 (StyleGAN Specialist)", "detail": "Bypass (Inferensi tidak dijalankan)"},
-                    {"step": "4. Engine 2 (FaceSwap Specialist)", "detail": "Bypass (Inferensi tidak dijalankan)"},
-                    {"step": "5. Engine 3 (Face2Face Specialist)", "detail": "Bypass (Inferensi tidak dijalankan)"},
-                    {"step": "6. Cross-Engine Forensic Aggregation", "detail": "Citra diklasifikasikan sebagai Out-of-Domain Non-Human"},
-                    {"step": "7. Vonis Akhir", "detail": "REJECTED (Tolak input non-wajah/anime)"}
+                    {"step": "1. Gatekeeper Face Verification", "detail": f"MTCNN inspected the image: No human face detected (Confidence: {face_conf*100:.1f}%)"},
+                    {"step": "2. Preprocessing & Normalization", "detail": "Aborted because the image falls outside the human portrait domain"},
+                    {"step": "3. Engine 1 (StyleGAN Specialist)", "detail": "Bypassed (Inference not executed)"},
+                    {"step": "4. Engine 2 (FaceSwap Specialist)", "detail": "Bypassed (Inference not executed)"},
+                    {"step": "5. Engine 3 (Face2Face Specialist)", "detail": "Bypassed (Inference not executed)"},
+                    {"step": "6. Cross-Engine Forensic Aggregation", "detail": "Image classified as Out-of-Domain Non-Human"},
+                    {"step": "7. Final Verdict", "detail": "REJECTED (Non-face / anime input rejected)"}
                 ],
                 "factors": [
                     {
@@ -197,7 +197,7 @@ async def predict_image(file: UploadFile = File(...)):
                         "status": "Non-Human / Illustration",
                         "status_type": "bad",
                         "value": f"Confidence: {face_conf*100:.1f}%",
-                        "desc": "Proporsi antropometrik wajah tidak memenuhi standar wajah manusia biologis."
+                        "desc": "Facial anthropometric proportions do not meet biological human face standards."
                     }
                 ]
             }
@@ -228,10 +228,10 @@ async def predict_image(file: UploadFile = File(...)):
         verdict_badge = "STYLEGAN + FACESWAP + FACE2FACE DETECTED"
         conf          = max(prob1, prob2, prob3)
         summary = (
-            "Ketiga engine forensik (StyleGAN, FaceSwap, dan Face2Face) secara serempak mendeteksi anomali tinggi pada citra. "
-            "Citra memicu deteksi kisi dekonvolusi periodik GAN, diskontinuitas blending batas wajah, dan distorsi reenactment ekspresi wajah."
+            "All three forensic engines (StyleGAN, FaceSwap, and Face2Face) simultaneously detected strong anomalies in the image. "
+            "The image triggered periodic GAN deconvolution lattice detection, facial boundary blending discontinuities, and facial expression reenactment distortions."
         )
-        flow_conclusion = "Ketiga engine forensik sepakat mendeteksi anomali manipulasi wajah multidimensi."
+        flow_conclusion = "All three forensic engines agree on multi-dimensional facial manipulation anomalies."
 
     elif is_fake1 and is_fake2 and not is_fake3:
         label         = "FAKE"
@@ -239,10 +239,10 @@ async def predict_image(file: UploadFile = File(...)):
         verdict_badge = "STYLEGAN + FACESWAP ANOMALY"
         conf          = max(prob1, prob2)
         summary = (
-            "Engine StyleGAN dan FaceSwap mendeteksi anomali tinggi pada citra. "
-            "Wajah menunjukkan karakteristik kisi dekonvolusi berkala khas StyleGAN sekaligus inkonsistensi batas modulasi FaceSwap."
+            "The StyleGAN and FaceSwap engines both detected strong anomalies in the image. "
+            "The face exhibits periodic deconvolution lattice characteristics typical of StyleGAN alongside FaceSwap boundary modulation inconsistencies."
         )
-        flow_conclusion = "Engine 1 & 2 sepakat mendeteksi anomali StyleGAN dan FaceSwap."
+        flow_conclusion = "Engines 1 & 2 agree on StyleGAN and FaceSwap anomalies."
 
     elif is_fake1 and not is_fake2 and is_fake3:
         label         = "FAKE"
@@ -250,10 +250,10 @@ async def predict_image(file: UploadFile = File(...)):
         verdict_badge = "STYLEGAN + FACE2FACE ANOMALY"
         conf          = max(prob1, prob3)
         summary = (
-            "Engine StyleGAN dan Face2Face mendeteksi anomali ganda: artefak dekonvolusi kisi GAN pada tekstur kulit "
-            "serta distorsi mikro reenactment ekspresi wajah Face2Face."
+            "The StyleGAN and Face2Face engines detected dual anomalies: GAN lattice deconvolution artifacts in skin texture "
+            "combined with micro-distortions from Face2Face facial expression reenactment."
         )
-        flow_conclusion = "Engine 1 & 3 mendeteksi kombinasi anomali StyleGAN dan Face2Face."
+        flow_conclusion = "Engines 1 & 3 detected combined StyleGAN and Face2Face anomalies."
 
     elif not is_fake1 and is_fake2 and is_fake3:
         label         = "FAKE"
@@ -261,10 +261,10 @@ async def predict_image(file: UploadFile = File(...)):
         verdict_badge = "FACESWAP + FACE2FACE DETECTED"
         conf          = max(prob2, prob3)
         summary = (
-            "Engine FaceSwap dan Face2Face keduanya mendeteksi manipulasi forensik video. "
-            "Terindikasi penukaran identitas wajah (face swapping) yang dikombinasikan dengan manipulasi ekspresi mimik (face reenactment)."
+            "Both the FaceSwap and Face2Face engines detected forensic video manipulation. "
+            "Indicators point to facial identity swapping combined with facial expression reenactment."
         )
-        flow_conclusion = "Engine 2 & 3 mendeteksi kombinasi FaceSwap dan Face2Face reenactment."
+        flow_conclusion = "Engines 2 & 3 detected a combination of FaceSwap and Face2Face reenactment."
 
     elif is_fake1 and not is_fake2 and not is_fake3:
         label         = "FAKE"
@@ -272,10 +272,10 @@ async def predict_image(file: UploadFile = File(...)):
         verdict_badge = "STYLEGAN SYNTHESIS DETECTED"
         conf          = prob1
         summary = (
-            "Engine 1 (StyleGAN Specialist) mendeteksi sidik jari khas generator StyleGAN (kisi konvolusi periodik frekuensi tinggi dan anomali iris mata). "
-            "Engine 2 & 3 bernilai negatif karena foto disintesis dari nol oleh GAN, bukan manipulasi penukaran wajah (FaceSwap) atau ekspresi (Face2Face)."
+            "Engine 1 (StyleGAN Specialist) detected characteristic StyleGAN generator fingerprints (high-frequency periodic convolution lattice and iris anomalies). "
+            "Engines 2 & 3 remained negative because the portrait was fully synthesized from scratch by a GAN rather than modified via FaceSwap or Face2Face reenactment."
         )
-        flow_conclusion = "Engine 1 mendeteksi StyleGAN. Gambar adalah sintesis penuh generator GAN."
+        flow_conclusion = "Engine 1 detected StyleGAN. The image is a fully synthesized GAN portrait."
 
     elif not is_fake1 and is_fake2 and not is_fake3:
         label         = "FAKE"
@@ -283,10 +283,10 @@ async def predict_image(file: UploadFile = File(...)):
         verdict_badge = "FACESWAP MANIPULATION DETECTED"
         conf          = prob2
         summary = (
-            "Engine 2 (FaceSwap Specialist) mendeteksi diskontinuitas batas manipulasi wajah (boundary blending seams) dan inkonsistensi tekstur area wajah donor. "
-            "Engine 1 & 3 bernilai negatif karena citra berasal dari penukaran wajah nyata, bukan GAN sintetis utuh maupun manipulasi ekspresi Face2Face."
+            "Engine 2 (FaceSwap Specialist) detected facial manipulation boundary blending seams and texture inconsistencies across the donor face region. "
+            "Engines 1 & 3 remained negative because the image stems from swapping a real face rather than full GAN synthesis or Face2Face expression manipulation."
         )
-        flow_conclusion = "Engine 2 mendeteksi FaceSwap. Gambar adalah hasil penukaran identitas wajah."
+        flow_conclusion = "Engine 2 detected FaceSwap. The image shows signs of facial identity swapping."
 
     elif not is_fake1 and not is_fake2 and is_fake3:
         label         = "FAKE"
@@ -294,10 +294,10 @@ async def predict_image(file: UploadFile = File(...)):
         verdict_badge = "FACE2FACE EXPRESSION DETECTED"
         conf          = prob3
         summary = (
-            "Engine 3 (Face2Face Specialist) mendeteksi distorsi transfer ekspresi wajah dan artefak deformasi mesh 3D mikro di area mulut/bibir (oral cavity synthesis). "
-            "Engine 1 & 2 negatif karena identitas asli wajah tetap dipertahankan dan bukan merupakan sintesis utuh GAN."
+            "Engine 3 (Face2Face Specialist) detected facial expression transfer distortions and micro 3D mesh deformation artifacts around the mouth and lips (oral cavity synthesis). "
+            "Engines 1 & 2 remained negative because the original facial identity is preserved and it is not a full GAN synthesis."
         )
-        flow_conclusion = "Engine 3 mendeteksi Face2Face. Gambar merupakan hasil reenactment ekspresi wajah."
+        flow_conclusion = "Engine 3 detected Face2Face. The image shows signs of facial expression reenactment."
 
     else:
         label         = "REAL"
@@ -305,10 +305,10 @@ async def predict_image(file: UploadFile = File(...)):
         verdict_badge = "VERIFIED AUTHENTIC (TRIPLE-PASS)"
         conf          = round(((1.0 - prob1) + (1.0 - prob2) + (1.0 - prob3)) / 3.0, 4)
         summary = (
-            "Ketiga engine forensik independen (StyleGAN, FaceSwap, dan Face2Face) memverifikasi bahwa citra wajah bebas dari artefak sintesis GAN, "
-            "batas penukaran wajah, maupun manipulasi reenactment ekspresi. Gradien tekstur mikro, kontinuitas iris mata, dan konsistensi sensor kamera membuktikan keaslian biologis citra."
+            "All three independent forensic engines (StyleGAN, FaceSwap, and Face2Face) verified that the face portrait is free from GAN synthesis artifacts, "
+            "face-swapping boundaries, and expression reenactment manipulations. Micro-texture gradients, iris continuity, and camera sensor consistency confirm biological authenticity."
         )
-        flow_conclusion = "Ketiga engine (StyleGAN, FaceSwap, Face2Face) memverifikasi citra otentik bebas manipulasi."
+        flow_conclusion = "All three engines (StyleGAN, FaceSwap, Face2Face) verified an authentic, unmanipulated portrait."
 
     factors = [
         {
@@ -316,46 +316,46 @@ async def predict_image(file: UploadFile = File(...)):
             "status": "Synthesis Detected" if is_fake1 else "Clean (No GAN Lattice)",
             "status_type": "bad" if is_fake1 else "ok",
             "value": f"z₁ = {logit1:+.2f} ({prob1*100:.1f}%)",
-            "desc": "Mendeteksi ada/tidaknya pola kisi berkala dan artefak dekonvolusi khas generator StyleGAN v1/v2 (Benchmark 99.98% Acc)."
+            "desc": "Detects periodic lattice patterns and deconvolution artifacts characteristic of StyleGAN v1/v2 generators (Benchmark 99.98% Acc)."
         },
         {
             "name": "Engine 2: FaceSwap & Blending Anomaly",
             "status": "Manipulation Detected" if is_fake2 else "Clean (No FaceSwap Artifacts)",
             "status_type": "bad" if is_fake2 else "ok",
             "value": f"z₂ = {logit2:+.2f} ({prob2*100:.1f}%)",
-            "desc": "Mendeteksi ada/tidaknya batas sambungan potongan wajah (boundary blending seams) dan ketidakcocokan resolusi (Benchmark 92.88% Acc)."
+            "desc": "Detects facial boundary blending seams and resolution mismatches between donor face and target body (Benchmark 92.88% Acc)."
         },
         {
             "name": "Engine 3: Face2Face Reenactment & Mesh Anomaly",
             "status": "Reenactment Detected" if is_fake3 else "Natural Expression",
             "status_type": "bad" if is_fake3 else "ok",
             "value": f"z₃ = {logit3:+.2f} ({prob3*100:.1f}%)",
-            "desc": "Mendeteksi artefak deformasi ekspresi wajah mikro dan sintesis area mulut/gigi Face2Face (Benchmark 84.80% Acc)."
+            "desc": "Detects micro facial expression deformation artifacts and Face2Face mouth/teeth synthesis (Benchmark 84.80% Acc)."
         },
         {
             "name": "Biometric & Specular Coherence",
             "status": "Coherent (Natural)" if label == "REAL" else "Inconsistent Highlights",
             "status_type": "ok" if label == "REAL" else "bad",
             "value": f"MTCNN Conf: {face_conf*100:.1f}%",
-            "desc": "Proporsi antropometri wajah terverifikasi valid manusia dan kontinuitas pencahayaan kornea mata dievaluasi."
+            "desc": "Validates human facial anthropometric proportions and evaluates corneal lighting reflection continuity."
         },
         {
             "name": "Micro-Texture & Sensor Noise",
             "status": "Natural Noise" if label == "REAL" else "Synthetic Regularity",
             "status_type": "ok" if label == "REAL" else "bad",
             "value": f"Laplacian Var: {laplacian_var:.1f}",
-            "desc": "Dispersi energi frekuensi tinggi dan koherensi noise sensor optik fisik kamera."
+            "desc": "Measures high-frequency energy dispersion and physical optical camera sensor noise coherence."
         }
     ]
 
     decision_flow = [
-        {"step": "1. Gatekeeper Face Verification", "detail": f"MTCNN memverifikasi wajah manusia biologis (Confidence: {face_conf*100:.1f}%, BBox: {bbox})"},
-        {"step": "2. Preprocessing & Tensor Normalization", "detail": "Resize citra ke 224×224 px dan normalisasi ImageNet mean/std"},
-        {"step": "3. Engine 1 (StyleGAN Specialist)", "detail": f"Model deepfake_resnet50_best.pt (99.98% Acc) menghitung logit z₁ = {logit1:+.4f} (Fake Prob = {prob1*100:.2f}%)"},
-        {"step": "4. Engine 2 (FaceSwap Specialist)", "detail": f"Model multidomain_best.pt (92.88% Acc) menghitung logit z₂ = {logit2:+.4f} (Fake Prob = {prob2*100:.2f}%)"},
-        {"step": "5. Engine 3 (Face2Face Specialist)", "detail": f"Model mobilenetv2_f2f_best.pth (84.80% Acc) menghitung logit z₃ = {logit3:+.4f} (Fake Prob = {prob3*100:.2f}%)"},
+        {"step": "1. Gatekeeper Face Verification", "detail": f"MTCNN verified a biological human face (Confidence: {face_conf*100:.1f}%, BBox: {bbox})"},
+        {"step": "2. Preprocessing & Tensor Normalization", "detail": "Resized image to 224×224 px and applied ImageNet mean/std normalization"},
+        {"step": "3. Engine 1 (StyleGAN Specialist)", "detail": f"Model deepfake_resnet50_best.pt (99.98% Acc) computed logit z₁ = {logit1:+.4f} (Fake Prob = {prob1*100:.2f}%)"},
+        {"step": "4. Engine 2 (FaceSwap Specialist)", "detail": f"Model multidomain_best.pt (92.88% Acc) computed logit z₂ = {logit2:+.4f} (Fake Prob = {prob2*100:.2f}%)"},
+        {"step": "5. Engine 3 (Face2Face Specialist)", "detail": f"Model mobilenetv2_f2f_best.pth (84.80% Acc) computed logit z₃ = {logit3:+.4f} (Fake Prob = {prob3*100:.2f}%)"},
         {"step": "6. Cross-Engine Forensic Aggregation", "detail": f"E1: {'FAKE' if is_fake1 else 'REAL'} | E2: {'FAKE' if is_fake2 else 'REAL'} | E3: {'FAKE' if is_fake3 else 'REAL'} → {flow_conclusion}"},
-        {"step": "7. Ambang Batas & Vonis Akhir", "detail": f"Keputusan: {verdict_title} ({conf*100:.1f}% confidence)"}
+        {"step": "7. Threshold & Final Verdict", "detail": f"Decision: {verdict_title} ({conf*100:.1f}% confidence)"}
     ]
 
     max_fake_prob = max(prob1, prob2, prob3)

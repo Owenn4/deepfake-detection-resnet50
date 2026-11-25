@@ -6,12 +6,12 @@
   <script>(function () { try { var t = localStorage.getItem('tf-theme'); if (t !== 'light' && t !== 'dark') { t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; } document.documentElement.setAttribute('data-theme', t); } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); } })();</script>
 
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>TRUSTORFAKE — Triple-Engine Deepfake Forensic Detector | Group 2</title>
+  <title>DeepTrace — Triple-Engine Deepfake Forensic Detector | Group 2</title>
   <meta name="description"
     content="Triple-Engine Deepfake Forensic Detector (StyleGAN + FaceSwap + Face2Face Specialist) — Group 2, Computer Vision.">
   <link rel="preconnect" href="https://fonts.googleapis.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
     /* ============================================================
    Tokens (Light Theme Default)
@@ -40,6 +40,7 @@
       --split: 50%;
       --shadow: 0 30px 80px -48px rgba(46, 90, 180, .35), 0 8px 24px -12px rgba(46, 90, 180, .12);
       --ease: cubic-bezier(.22, 1, .36, 1);
+      --display: 'Space Grotesk', 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
       --sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
       --mono: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
     }
@@ -441,12 +442,21 @@
     }
 
     .brand-name {
+      font-family: var(--display);
       font-weight: 700;
-      letter-spacing: 0;
-      font-size: 13.5px;
+      letter-spacing: -0.03em;
+      font-size: 16.5px;
       text-transform: none;
       white-space: nowrap;
       color: var(--text)
+    }
+
+    .brand-name span {
+      color: var(--blue);
+    }
+
+    [data-theme="dark"] .brand-name span {
+      color: var(--blue-soft);
     }
 
     .nav-links {
@@ -2716,7 +2726,7 @@
   <header class="topbar">
     <div class="wrap topbar-in">
       <div class="brand">
-        <div class="brand-name">TRUSTORFAKE</div>
+        <div class="brand-name">Deep<span>Trace</span></div>
       </div>
       <nav class="nav-links hide-sm" aria-label="Primary">
         <a href="#ws">Detector</a>
@@ -2726,15 +2736,15 @@
       <div class="spacer"></div>
       <div class="topbar-actions">
         <!-- Guide / Walkthrough Button -->
-        <button type="button" class="guide-trigger" id="guideBtn" title="Panduan Penggunaan Website"
-          aria-label="Buka Panduan Website">
+        <button type="button" class="guide-trigger" id="guideBtn" title="Website Walkthrough Guide"
+          aria-label="Open Website Guide">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="10"></circle>
             <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
             <line x1="12" y1="17" x2="12.01" y2="17"></line>
           </svg>
-          <span>Panduan</span>
+          <span>Guide</span>
         </button>
         <!-- Theme Switch Pill -->
         <div class="theme-switch" id="themeSwitch" role="button" tabindex="0" title="Switch Theme (Light / Dark)"
@@ -3010,7 +3020,7 @@
             </div>
           </div>
 
-          <!-- 3. DEDICATED EXPLANATION SECTION: Analisis Mengapa Real / Fake -->
+          <!-- 3. DEDICATED EXPLANATION SECTION: Model Explainability -->
           <div class="sub" id="forensicAnalysisBox">
             <div class="sub-h">
               <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
@@ -3021,7 +3031,7 @@
                   <path d="M9 14h2" />
                   <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" />
                   <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" />
-                </svg> Analisis &amp; Sumber Keputusan Model (Explainability)</h4>
+                </svg> Model Analysis &amp; Decision Explainability</h4>
               <span class="sp"></span>
               <span class="mini" id="analysisBadge" style="font-weight:700;color:var(--blue)">CROSS-ENGINE</span>
             </div>
@@ -3033,7 +3043,7 @@
                     <path d="M12 17v5" />
                     <path
                       d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1z" />
-                  </svg> Kesimpulan Forensik Model</div>
+                  </svg> Forensic Verdict Summary</div>
                 <p id="analysisSummaryText" class="analysis-p">—</p>
               </div>
 
@@ -3043,7 +3053,7 @@
                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10" />
                     <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
-                  </svg> Jalur Penentuan Keputusan (Decision Origin &amp; Flow)</div>
+                  </svg> Decision Origin &amp; Computational Flow</div>
                 <div id="analysisFlowSteps" style="margin-top:8px;"></div>
               </div>
 
@@ -3053,7 +3063,7 @@
                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="8" />
                     <path d="m21 21-4.3-4.3" />
-                  </svg> Indikator &amp; Faktor Forensik yang Dievaluasi</div>
+                  </svg> Evaluated Forensic Indicators &amp; Factors</div>
                 <div id="analysisFactorsGrid" style="margin-top:8px;"></div>
               </div>
             </div>
@@ -3067,8 +3077,8 @@
               <button class="btn sm" id="heatBtn" aria-pressed="false">Show</button>
             </div>
             <div class="sub-b">
-              <p class="mini">Peta aktivasi gradien menandai area spasial pada wajah yang memberikan bobot aktivasi
-                terbesar pada keputusan akhir ResNet50.</p>
+              <p class="mini">The gradient activation map highlights the spatial regions of the face that contribute the
+                highest weight to the final ResNet50 decision.</p>
             </div>
           </div>
 
@@ -3130,25 +3140,25 @@
       <div class="section-head">
         <div class="section-eyebrow">How It Works</div>
         <h2 class="section-title">Triple-Engine Forensic Pipeline</h2>
-        <p class="section-desc">Setiap gambar melewati gerbang biometrik MTCNN terlebih dahulu, lalu dianalisis secara
-          paralel oleh tiga mesin spesialis untuk mendeteksi pola sintesis dan manipulasi wajah.</p>
+        <p class="section-desc">Each image first passes through the MTCNN biometric gatekeeper, then is analyzed in
+          parallel by three specialist engines to detect synthetic generation and facial manipulation patterns.</p>
       </div>
       <div class="explain">
         <div class="card">
           <h3>Engine 1: StyleGAN Specialist</h3>
-          <p>Model Stage-1 dilatih pada 140.000 citra (70k FFHQ asli + 70k StyleGAN v1/v2). Berfokus mencari sidik jari
-            konvolusi upsampling berkala (<em>periodic lattice</em>) dan asimetri refleksi pupil.</p>
+          <p>Stage-1 model trained on 140,000 images (70k authentic FFHQ + 70k StyleGAN v1/v2). Focuses on detecting
+            periodic upsampling convolution fingerprints (<em>periodic lattice</em>) and pupil reflection asymmetry.</p>
         </div>
         <div class="card">
           <h3>Engine 2: FaceSwap Specialist</h3>
-          <p>Model Multi-Domain dilatih untuk mendeteksi manipulasi penukaran wajah (<em>face swapping</em>). Berfokus
-            mencari batas potongan wajah (<em>boundary seams</em>) dan ketidakcocokan tekstur donor wajah vs badan asli.
+          <p>Multi-Domain model trained to detect <em>face swapping</em> manipulations. Focuses on identifying facial
+            blending edges (<em>boundary seams</em>) and texture mismatches between the donor face and original body.
           </p>
         </div>
         <div class="card">
           <h3>Engine 3: Face2Face Specialist</h3>
-          <p>Model MobileNetV2 fine-tuned khusus untuk mendeteksi manipulasi reenactment ekspresi wajah (Face2Face).
-            Berfokus pada deformasi mikro mesh 3D di area mimik dan artefak sintesis rongga mulut/bibir.</p>
+          <p>Fine-tuned MobileNetV2 model specialized in detecting facial expression reenactment (Face2Face). Focuses on
+            micro 3D mesh deformations across expressions and oral cavity/lip synthesis artifacts.</p>
         </div>
       </div>
     </section>
@@ -3158,8 +3168,8 @@
       <div class="section-head">
         <div class="section-eyebrow">Team</div>
         <h2 class="section-title">Academic Research · Group 2</h2>
-        <p class="section-desc">Computer Vision &amp; Deep Learning. Merancang sistem deteksi forensik modular
-          multi-engine untuk portrait imagery.</p>
+        <p class="section-desc">Computer Vision &amp; Deep Learning. Designing a modular multi-engine forensic detection
+          system for portrait imagery.</p>
       </div>
       <div class="team-grid">
         <div class="team-card">
@@ -3196,7 +3206,7 @@
 
   <footer>
     <div class="wrap foot">
-      <span class="names">TRUSTORFAKE · GROUP 2 · TRIPLE FORENSIC ENGINES</span>
+      <span class="names">DeepTrace · GROUP 2 · TRIPLE FORENSIC ENGINES</span>
       <span class="spacer"></span>
       <span class="names">ENGINES: <b>deepfake_resnet50_best.pt</b>, <b>multidomain_best.pt</b> &
         <b>deepfake_mobilenetv2_face2face_best.pth</b></span>
@@ -3568,7 +3578,7 @@
 
           $('#vTag').textContent = out.verdict_badge || 'NON-HUMAN IMAGE REJECTED';
           $('#vWord').textContent = 'REJECTED';
-          $('#vSub').textContent = out.gatekeeper?.message || 'Tidak terdeteksi wajah manusia biologis nyata. Ditolak oleh Filter 1 (Gatekeeper).';
+          $('#vSub').textContent = out.gatekeeper?.message || 'No real biological human face detected. Rejected by Filter 1 (Gatekeeper).';
           $('#vRing').style.strokeDashoffset = 326;
           $('#vPct').textContent = '0%';
 
@@ -3593,12 +3603,12 @@
           $('#mLogit3').textContent = '—';
           $('#mLatency').textContent = (out.elapsed_s ? `${out.elapsed_s}s` : '0.04s');
 
-          $('#analysisSummaryText').textContent = out.explanation?.summary || 'Gambar ditolak oleh Filter 1 Gatekeeper.';
+          $('#analysisSummaryText').textContent = out.explanation?.summary || 'Image was rejected by the Filter 1 Gatekeeper.';
           renderFlow(out.explanation?.decision_flow);
           renderFactors(out.explanation?.factors);
 
           hideBBox();
-          toast('Gambar ditolak: Bukan foto wajah manusia asli (kartun/anime/objek non-wajah).', 'bad');
+          toast('Image rejected: Not a real human face photo (cartoon, anime, or non-face object).', 'bad');
           return;
         }
 
@@ -3900,10 +3910,10 @@
       <h3 class="tour-title" id="tourTitle">—</h3>
       <p class="tour-desc" id="tourDesc">—</p>
       <div class="tour-foot">
-        <button type="button" class="tour-skip" id="tourSkip">Lewati</button>
+        <button type="button" class="tour-skip" id="tourSkip">Skip</button>
         <div class="tour-nav">
-          <button type="button" class="tour-btn" id="tourPrev" hidden>Kembali</button>
-          <button type="button" class="tour-btn primary" id="tourNext">Lanjut (1 dari 8)</button>
+          <button type="button" class="tour-btn" id="tourPrev" hidden>Back</button>
+          <button type="button" class="tour-btn primary" id="tourNext">Next (1 of 8)</button>
         </div>
       </div>
     </div>
@@ -3932,18 +3942,18 @@
             const nav = document.querySelector('.nav-links');
             return isElVisible(nav) ? nav : document.querySelector('.topbar-in');
           },
-          title: 'Pilih Menu Navigasi',
-          desc: 'Pindah cepat ke bagian Detektor, penjelasan Cara Kerja (How it works), atau profil Tim (Team) di sini.'
+          title: 'Quick Navigation Menu',
+          desc: 'Jump directly to the Detector workspace, the How it works overview, or the Research Team section here.'
         },
         {
           target: () => document.getElementById('themeSwitch'),
-          title: 'Ganti Tampilan Tema',
-          desc: 'Ubah warna tampilan website antara mode Terang (Light) atau Gelap (Dark) agar nyaman dilihat.'
+          title: 'Switch Display Theme',
+          desc: 'Toggle the website appearance between Light and Dark mode anytime for comfortable viewing.'
         },
         {
           target: () => document.querySelector('.hero'),
-          title: 'Tentang TRUSTORFAKE',
-          desc: 'Sistem ini memeriksa apakah foto wajah asli atau buatan AI (Deepfake) menggunakan 1 penyaring wajah manusia dan 3 mesin AI sekaligus.'
+          title: 'About DeepTrace',
+          desc: 'This system checks whether a face photo is authentic or AI-manipulated (Deepfake) using 1 human face filter and 3 specialist AI engines simultaneously.'
         },
         {
           target: () => {
@@ -3951,28 +3961,28 @@
             const prev = document.getElementById('preview');
             return isElVisible(drop) ? drop : prev;
           },
-          title: 'Masukkan Foto Wajah',
-          desc: 'Klik kotak ini untuk memilih foto dari perangkat Anda, seret file foto ke sini, atau tekan Ctrl + V untuk menempel foto.'
+          title: 'Upload a Face Photo',
+          desc: 'Click this area to choose an image from your device, drag and drop a file here, or press Ctrl + V to paste from your clipboard.'
         },
         {
           target: () => document.querySelector('.actions'),
-          title: 'Mulai Pemeriksaan',
-          desc: 'Setelah foto dipilih, tekan "Run dual analysis" untuk mulai mengecek keaslian foto, atau "Reset" untuk mengganti foto.'
+          title: 'Start Analysis & Reset',
+          desc: 'Once your photo is loaded, click "Run dual analysis" to check its authenticity, or click "Reset" to try another image.'
         },
         {
           target: () => document.getElementById('resultCol'),
-          title: 'Lihat Hasil Deteksi',
-          desc: 'Hasil pengecekan muncul di sini: status ASLI atau FAKE, tingkat keyakinan (%), skor dari 3 mesin AI, dan area wajah yang mencurigakan.'
+          title: 'View Detection Results',
+          desc: 'Results appear here: REAL or FAKE verdict, confidence score (%), individual scores from all 3 AI engines, and suspicious face regions.'
         },
         {
           target: () => document.getElementById('how'),
-          title: 'Cara Kerja 3 Mesin AI',
-          desc: 'Penjelasan singkat tugas tiap mesin AI: mendeteksi wajah buatan AI (StyleGAN), tukar wajah (FaceSwap), dan rekayasa ekspresi (Face2Face).'
+          title: 'How the 3 AI Engines Work',
+          desc: 'A quick overview of each specialist engine: AI-generated faces (StyleGAN), face swapping (FaceSwap), and expression manipulation (Face2Face).'
         },
         {
           target: () => document.getElementById('team'),
-          title: 'Tim Pengembang',
-          desc: 'Daftar anggota tim peneliti Group 2 Computer Vision yang membangun sistem deteksi ini.'
+          title: 'Development Team',
+          desc: 'Meet the Group 2 Computer Vision researchers who designed and built this deepfake detection system.'
         }
       ];
 
@@ -4098,8 +4108,8 @@
         tourDesc.textContent = step.desc;
         tourPrev.hidden = tourIdx === 0;
         tourNext.textContent = (tourIdx === TOUR_STEPS.length - 1)
-          ? `Selesai (${tourIdx + 1} dari ${TOUR_STEPS.length})`
-          : `Lanjut (${tourIdx + 1} dari ${TOUR_STEPS.length})`;
+          ? `Done (${tourIdx + 1} of ${TOUR_STEPS.length})`
+          : `Next (${tourIdx + 1} of ${TOUR_STEPS.length})`;
 
         if (scrollToTarget) {
           const targetY = computeTargetScrollY(el, tourIdx);
