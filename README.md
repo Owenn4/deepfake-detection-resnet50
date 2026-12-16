@@ -1,13 +1,14 @@
 # DeepTrace — Triple-Engine Deepfake Forensic Detector
 
-![DeepTrace Triple-Engine Forensic Detector Preview](assets/deeptrace-preview.webp)
-
 This repository contains the PyTorch implementation of **DeepTrace**, a **Triple-Engine Deepfake Forensic Detection System** (Group 2, Computer Vision):
 
 - **Filter 1 (Biometric Gatekeeper):** MTCNN human face verification (rejects non-human, anime, cartoon, and non-face inputs).
 - **Engine 1 (StyleGAN Specialist):** ResNet50 trained on 140k faces (99.98% validation accuracy on StyleGAN v1/v2).
 - **Engine 2 (FaceSwap Specialist):** ResNet50 trained on multi-domain face manipulations (92.88% validation accuracy).
 - **Engine 3 (Face2Face Specialist):** MobileNetV2 fine-tuned on facial expression reenactment forensics (84.80% test accuracy).
+
+
+<img width="1440" height="1080" alt="photo-collage png" src="https://github.com/user-attachments/assets/04ed510e-14b4-4817-b756-efee3f275a04" />
 
 ---
 
